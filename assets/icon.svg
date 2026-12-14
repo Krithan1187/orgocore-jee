@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <rect width="128" height="128" rx="26" fill="#0B0F17"/>
+  <rect x="4" y="4" width="120" height="120" rx="22" stroke="#1E293B" stroke-width="2"/>
+  <!-- Benzene Hexagon -->
+  <polygon points="64,22 98,42 98,82 64,102 30,82 30,42" stroke="#E2E8F0" stroke-width="5.5" stroke-linejoin="round"/>
+  <!-- Conjugated pi bonds -->
+  <line x1="64" y1="33" x2="88" y2="47" stroke="#2DD4BF" stroke-width="4.5" stroke-linecap="round"/>
+  <line x1="88" y1="77" x2="64" y2="91" stroke="#2DD4BF" stroke-width="4.5" stroke-linecap="round"/>
+  <line x1="40" y1="77" x2="40" y2="47" stroke="#2DD4BF" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- Electron flow curved arrow -->
+  <path d="M 74 58 C 88 50, 108 56, 106 72" stroke="#F59E0B" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <polygon points="106,77 100,68 111,69" fill="#F59E0B"/>
+  <!-- Partial charge delta minus -->
+  <circle cx="64" cy="62" r="7" fill="#2DD4BF" fill-opacity="0.18" stroke="#2DD4BF" stroke-width="2.5"/>
+</svg>

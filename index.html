@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0f17" id="meta-theme-color" />
+  <meta
+    name="description"
+    content="OrgoCore JEE — Distraction-free, offline-first Progressive Web App taking students from 0% Organic Chemistry to an exam-ready JEE Main foundation via Electron-Flow Micro-Cards, Mastery Gates, 3-Tier Hint Ladders, and Confidence-Weighted SM-2."
+  />
+  <title>OrgoCore JEE — First-Principles Organic Chemistry</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
+  <link rel="apple-touch-icon" href="./assets/icon.svg" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <header class="topbar" id="app-topbar">
+    <div class="topbar-inner">
+      <div class="topbar-row-primary">
+        <button type="button" class="brand-btn" id="btn-brand-home" aria-label="Return to OrgoCore JEE Curriculum">
+          <img src="./assets/icon.svg" alt="" class="brand-icon" width="28" height="28" />
+          <div class="brand-text">
+            <h1 class="brand-title">OrgoCore <span class="brand-tag">JEE</span></h1>
+          </div>
+        </button>
+
+        <div class="phase-switch" role="tablist" aria-label="Curriculum Phase Selector">
+          <button
+            type="button"
+            role="tab"
+            id="btn-phase-1"
+            class="phase-tab is-active"
+            aria-selected="true"
+            data-phase="1"
+          >
+            <span class="phase-num">Phase 1</span>
+            <span class="phase-label">Foundation Sprint</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="btn-phase-2"
+            class="phase-tab"
+            aria-selected="false"
+            data-phase="2"
+          >
+            <span class="phase-num">Phase 2</span>
+            <span class="phase-label">Reaction Engine</span>
+          </button>
+        </div>
+
+        <div class="utility-actions">
+          <button
+            type="button"
+            id="btn-theme-toggle"
+            class="icon-btn"
+            title="Toggle Dark / Light Theme"
+            aria-label="Toggle Dark or Light Theme"
+          >
+            <span id="theme-icon-label" aria-hidden="true">☀</span>
+          </button>
+          <button
+            type="button"
+            id="btn-open-settings"
+            class="icon-btn"
+            title="Settings & JSON Backup"
+            aria-label="Open Settings and Backup"
+          >
+            <span aria-hidden="true">⚙</span>
+          </button>
+        </div>
+      </div>
+
+      <nav class="mode-nav" aria-label="Study Modes">
+        <button type="button" id="btn-nav-tree" class="mode-nav-btn is-active">
+          <span>Curriculum</span>
+        </button>
+        <button type="button" id="btn-daily-review" class="mode-nav-btn">
+          <span>Daily Review</span>
+          <span class="nav-count" id="badge-due-count">0</span>
+        </button>
+        <button type="button" id="btn-discriminator" class="mode-nav-btn">
+          <span>Discriminator</span>
+          <span class="nav-pill">45s</span>
+        </button>
+        <button type="button" id="btn-trap-vault" class="mode-nav-btn">
+          <span>Trap Vault</span>
+          <span class="nav-count is-trap" id="badge-vault-count">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="app-main" id="app-main">
+    <!-- VIEW 1: VERTICAL DEPENDENCY TREE -->
+    <section id="view-tree" class="view-panel" aria-labelledby="phase-heading">
+      <div class="phase-header-card" id="phase-banner">
+        <div class="phase-header-top">
+          <div>
+            <p class="eyebrow" id="phase-eyebrow">PHASE 1 · HIGH-ROI SESSION 1 CORE</p>
+            <h2 class="section-title" id="phase-heading">Foundation Sprint Dependency Tree</h2>
+          </div>
+          <div class="spine-status" id="goc-spine-pill">GOC Gates: 0 / 4</div>
+        </div>
+        <p class="phase-desc" id="phase-description">
+          Master electron flow before memorizing reactions. Score ≥80% (4/5) on each GOC 5-question check to unlock the next dependency gate.
+        </p>
+        <div class="quick-strip" id="quick-launch-strip">
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-quick-review">
+            Run Daily Review (<span id="quick-due-label">0 due</span>)
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-quick-discriminator">
+            ⚡ Interleaved Reagent &amp; Trap Discriminator (10Q · 45s/Q)
+          </button>
+        </div>
+      </div>
+
+      <div class="dependency-tree" id="dependency-tree" role="list">
+        <!-- Populated dynamically by js/app.js -->
+      </div>
+    </section>
+
+    <!-- VIEW 2: FIRST-PRINCIPLES ELECTRON-FLOW MICRO-CARDS -->
+    <section id="view-microcards" class="view-panel is-hidden" aria-labelledby="mc-module-title">
+      <div class="subview-bar">
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-mc-back">
+          ← Dependency Tree
+        </button>
+        <span class="subview-counter" id="mc-counter">Card 1 / 3</span>
+      </div>
+
+      <div class="mc-header">
+        <p class="eyebrow" id="mc-phase-label">ELECTRON-FLOW FIRST MICRO-CARD</p>
+        <h2 class="section-title" id="mc-module-title">Module Title</h2>
+      </div>
+
+      <article class="microcard-frame" id="mc-card-container">
+        <h3 class="mc-card-title" id="mc-card-title">Concept Title</h3>
+
+        <div class="mc-rule-block">
+          <span class="mc-block-label">First-Principles Physical Rule</span>
+          <p class="mc-core-rule" id="mc-core-rule"></p>
+        </div>
+
+        <div class="svg-stage mc-svg-stage" id="mc-svg-stage" aria-label="Electron-flow molecular diagram"></div>
+        <div class="svg-legend" aria-hidden="true">
+          <span class="legend-item"><i class="dot dot-neg"></i> δ− / e⁻ rich</span>
+          <span class="legend-item"><i class="dot dot-pos"></i> δ+ / electrophilic</span>
+          <span class="legend-item"><i class="dot dot-arrow"></i> Curved arrow / key shift</span>
+        </div>
+
+        <div class="mc-trap-block">
+          <span class="mc-block-label is-trap-label">Top JEE Main Exam Traps &amp; Exceptions</span>
+          <ul class="mc-trap-list" id="mc-trap-list"></ul>
+        </div>
+      </article>
+
+      <div class="mc-footer-actions">
+        <div class="mc-nav-pair">
+          <button type="button" class="btn btn-secondary" id="btn-mc-prev">← Prev Card</button>
+          <button type="button" class="btn btn-secondary" id="btn-mc-next">Next Card →</button>
+        </div>
+        <button type="button" class="btn btn-primary" id="btn-mc-start-mastery">
+          Launch 5-Q Mastery Check →
+        </button>
+      </div>
+    </section>
+
+    <!-- VIEW 3: FINITE SPRINT & DISCRIMINATOR ARENA -->
+    <section id="view-sprint" class="view-panel is-hidden" aria-label="Active Practice Sprint">
+      <div class="sprint-hud">
+        <div class="sprint-hud-top">
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-sprint-exit">✕ End Sprint</button>
+          <div class="sprint-meta-center">
+            <span class="sprint-mode-name" id="sprint-mode-title">5-Q Mastery Check</span>
+            <span class="sprint-requeue-chip is-hidden" id="sprint-requeue-badge">Hypercorrection Re-Queue</span>
+          </div>
+          <div class="sprint-hud-right">
+            <span class="sprint-count-pill" id="sprint-counter">1 / 5</span>
+            <span class="sprint-timer-pill" id="sprint-timer">15:00</span>
+          </div>
+        </div>
+
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="sprint-progress-fill"></div>
+        </div>
+
+        <div class="discriminator-track is-hidden" id="discriminator-track" aria-hidden="true">
+          <div class="discriminator-fill" id="discriminator-timer-bar"></div>
+        </div>
+      </div>
+
+      <article class="question-card" id="question-card">
+        <div class="q-meta-row">
+          <span class="q-module-chip" id="q-module-chip">GOC</span>
+          <span class="q-type-chip" id="q-type-chip">MCQ</span>
+          <span class="q-trap-chip is-hidden" id="q-trap-chip">JEE Main Trap</span>
+        </div>
+
+        <p class="q-prompt" id="sprint-prompt"></p>
+
+        <div class="svg-stage q-svg-stage" id="sprint-svg-stage" aria-label="Chemical structure diagram"></div>
+
+        <div class="options-grid" id="sprint-options" role="radiogroup" aria-label="Answer Choices">
+          <!-- 4 Option buttons rendered here -->
+        </div>
+
+        <!-- 3-Tier Hint Ladder -->
+        <div class="hint-ladder" id="hint-ladder">
+          <div class="hint-header-row">
+            <button type="button" class="btn btn-hint" id="btn-next-hint">
+              <span>Hint 1: Governing Principle</span>
+              <kbd class="kbd">H</kbd>
+            </button>
+            <span class="hint-step-indicator" id="hint-step-indicator">0 / 2 hints used</span>
+          </div>
+          <div class="hint-box is-hidden" id="hint-1-box">
+            <span class="hint-tier-tag">HINT 1 · PRINCIPLE</span>
+            <p id="hint-1-text"></p>
+          </div>
+          <div class="hint-box is-hidden" id="hint-2-box">
+            <span class="hint-tier-tag">HINT 2 · KEY COMPARISON</span>
+            <p id="hint-2-text"></p>
+          </div>
+        </div>
+
+        <!-- Pre-Reveal Confidence & Submit Bar -->
+        <div class="confidence-panel" id="confidence-panel">
+          <div class="confidence-header">
+            <span class="confidence-label" id="confidence-prompt-label">1. Select answer · 2. Tag confidence before reveal:</span>
+          </div>
+          <div class="confidence-grid" role="group" aria-label="Confidence Rating">
+            <button type="button" class="conf-btn" id="conf-Guess" data-confidence="Guess">
+              <span class="conf-name">Guess</span>
+              <span class="conf-sub">Pure intuition <kbd class="kbd">G</kbd></span>
+            </button>
+            <button type="button" class="conf-btn" id="conf-Shaky" data-confidence="Shaky">
+              <span class="conf-name">Shaky</span>
+              <span class="conf-sub">Unsure of rule <kbd class="kbd">S</kbd></span>
+            </button>
+            <button type="button" class="conf-btn" id="conf-Certain" data-confidence="Certain">
+              <span class="conf-name">Certain</span>
+              <span class="conf-sub">100% sure <kbd class="kbd">C</kbd></span>
+            </button>
+          </div>
+          <button type="button" class="btn btn-primary btn-block" id="btn-reveal-answer" disabled>
+            <span>Reveal Intuitive Solution</span>
+            <kbd class="kbd kbd-on-primary">Space</kbd>
+          </button>
+        </div>
+
+        <!-- Post-Reveal Intuitive Solution & SM-2 Grading -->
+        <div class="reveal-panel is-hidden" id="reveal-panel">
+          <div class="outcome-banner" id="outcome-banner">
+            <strong id="outcome-title">Correct</strong>
+            <span id="outcome-subtitle"></span>
+          </div>
+
+          <div class="solution-box" id="solution-box">
+            <div class="solution-header">
+              <span class="solution-label">FIRST-PRINCIPLES REASONING</span>
+              <span class="ncert-tag" id="solution-ncert-tag"></span>
+            </div>
+            <p class="solution-text" id="solution-text"></p>
+          </div>
+
+          <div class="sm2-section">
+            <div class="sm2-header">
+              <span class="sm2-title">Schedule Next SM-2 Review <span class="sm2-enter-hint">(Press <kbd class="kbd">Enter</kbd> for recommended)</span></span>
+            </div>
+            <div class="sm2-grid" id="sm2-bar">
+              <button type="button" class="sm2-btn" id="sm2-Again" data-grade="Again">
+                <span class="sm2-grade">Again</span>
+                <span class="sm2-ivl" id="ivl-Again">&lt;1d</span>
+              </button>
+              <button type="button" class="sm2-btn" id="sm2-Hard" data-grade="Hard">
+                <span class="sm2-grade">Hard</span>
+                <span class="sm2-ivl" id="ivl-Hard">1d</span>
+              </button>
+              <button type="button" class="sm2-btn" id="sm2-Good" data-grade="Good">
+                <span class="sm2-grade">Good</span>
+                <span class="sm2-ivl" id="ivl-Good">1d</span>
+              </button>
+              <button type="button" class="sm2-btn" id="sm2-Easy" data-grade="Easy">
+                <span class="sm2-grade">Easy</span>
+                <span class="sm2-ivl" id="ivl-Easy">4d</span>
+              </button>
+            </div>
+            <button type="button" class="btn btn-primary btn-block" id="btn-next-card">
+              <span>Next Question</span>
+              <kbd class="kbd kbd-on-primary">Enter</kbd>
+            </button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- VIEW 4: HARD FINITE SPRINT COMPLETION SCREEN -->
+    <section id="view-complete" class="view-panel is-hidden" aria-labelledby="complete-headline">
+      <div class="complete-card">
+        <p class="eyebrow" id="complete-eyebrow">FINITE SPRINT BOUNDARY REACHED</p>
+        <h2 class="complete-title" id="complete-headline">Sprint Done — Close &amp; Switch to PYQs</h2>
+        <p class="complete-directive" id="complete-directive">
+          Stop passively clicking cards. Consolidate these electron-flow rules now by solving 10–15 timed JEE Main Previous Year Questions on paper.
+        </p>
+
+        <div class="complete-stats-grid">
+          <div class="stat-tile">
+            <span class="stat-label">First-Pass Accuracy</span>
+            <strong class="stat-value" id="stat-accuracy">0%</strong>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-label">Gate / Mode Status</span>
+            <strong class="stat-value" id="stat-gate-result">Completed</strong>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-label">High-Priority Traps</span>
+            <strong class="stat-value" id="stat-traps-caught">0</strong>
+          </div>
+        </div>
+
+        <div class="complete-unlock-banner is-hidden" id="complete-unlock-banner"></div>
+
+        <div class="complete-traps-wrap is-hidden" id="complete-traps-wrap">
+          <h3 class="sub-heading">Confident-Wrong Traps Logged to Vault (1-Day Review)</h3>
+          <ul class="complete-traps-list" id="complete-traps-list"></ul>
+        </div>
+
+        <div class="complete-actions">
+          <button type="button" class="btn btn-primary" id="btn-complete-tree">
+            Return to Dependency Tree
+          </button>
+          <button type="button" class="btn btn-secondary is-hidden" id="btn-complete-vault">
+            Inspect Trap &amp; Exception Vault
+          </button>
+          <button type="button" class="btn btn-secondary is-hidden" id="btn-complete-retry">
+            Retry 5-Q Mastery Check
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: TRAP & EXCEPTION VAULT -->
+    <section id="view-vault" class="view-panel is-hidden" aria-labelledby="vault-heading">
+      <div class="vault-header-card">
+        <div class="vault-header-top">
+          <div>
+            <p class="eyebrow">HYPERCORRECTION &amp; EXCEPTION LOG</p>
+            <h2 class="section-title" id="vault-heading">Trap &amp; Exception Vault</h2>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-drill-vault">
+            Drill Vault Traps
+          </button>
+        </div>
+        <p class="phase-desc">
+          Items answered with <strong>Certain + Wrong</strong> trigger the hypercorrection effect: immediate session re-queue, forced 1-day SM-2 review, and permanent logging below until mastered.
+        </p>
+
+        <div class="vault-filter-bar" role="tablist" aria-label="Vault Filter">
+          <button type="button" class="filter-pill is-active" id="vault-tab-mine" data-filter="mine">
+            My Caught Traps (<span id="vault-mine-count">0</span>)
+          </button>
+          <button type="button" class="filter-pill" id="vault-tab-all" data-filter="all">
+            All Reference JEE Traps (<span id="vault-all-count">0</span>)
+          </button>
+        </div>
+      </div>
+
+      <div class="vault-list" id="vault-list">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+  </main>
+
+  <!-- SETTINGS & BACKUP MODAL -->
+  <div class="modal-backdrop is-hidden" id="modal-settings" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title" id="settings-title">Settings &amp; Offline Sync</h2>
+        <button type="button" class="icon-btn" id="btn-close-settings" aria-label="Close Settings">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="setting-row">
+          <div class="setting-info">
+            <strong>Appearance Theme</strong>
+            <span>High-contrast dark mode (default) or daylight paper mode.</span>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="setting-theme-btn">
+            Switch Theme
+          </button>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <label for="setting-override-lock"><strong>Override Prerequisite Locks</strong></label>
+            <span>Unlock all Phase 1 GOC gates and Phase 2 sprints immediately so you are never trapped.</span>
+          </div>
+          <input type="checkbox" id="setting-override-lock" class="toggle-checkbox" />
+        </div>
+
+        <hr class="modal-divider" />
+
+        <div class="backup-section">
+          <h3 class="sub-heading">PC ↔ Phone JSON Backup (<code>orgocore_jee_v1</code>)</h3>
+          <p class="setting-help">
+            All mastery checks, SM-2 schedules, and Trap Vault logs live offline in <code>localStorage</code>. Export a JSON snapshot to move devices or back up your progress.
+          </p>
+          <div class="backup-btn-row">
+            <button type="button" class="btn btn-primary btn-sm" id="btn-export-json">
+              Download JSON Backup
+            </button>
+            <label class="btn btn-secondary btn-sm file-btn-label" for="input-import-json">
+              Import JSON File
+            </label>
+            <input type="file" id="input-import-json" accept="application/json,.json" class="sr-only" />
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-toggle-raw-json">
+              Copy / Paste JSON
+            </button>
+          </div>
+
+          <div class="raw-json-drawer is-hidden" id="raw-json-drawer">
+            <label for="textarea-json-sync" class="sr-only">Backup JSON Payload</label>
+            <textarea
+              id="textarea-json-sync"
+              class="json-textarea"
+              rows="5"
+              placeholder='Paste exported orgocore_jee_v1 JSON backup here...'
+            ></textarea>
+            <div class="raw-json-actions">
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-raw-json">
+                Load Current State to Copy
+              </button>
+              <button type="button" class="btn btn-primary btn-sm" id="btn-apply-raw-json">
+                Restore Pasted JSON
+              </button>
+            </div>
+          </div>
+
+          <p class="backup-status is-hidden" id="backup-status-msg" role="status"></p>
+        </div>
+
+        <hr class="modal-divider" />
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <strong>Reset Local Progress</strong>
+            <span>Clears mastery gates, SM-2 intervals, and Trap Vault history.</span>
+          </div>
+          <button type="button" class="btn btn-danger btn-sm" id="btn-reset-progress">
+            Reset Data
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="app-toast" class="app-toast is-hidden" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

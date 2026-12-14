@@ -1,0 +1,20 @@
+{
+  "name": "OrgoCore JEE — First-Principles Organic Chemistry",
+  "short_name": "OrgoCore JEE",
+  "description": "Distraction-free, offline-first JEE Main Organic Chemistry trainer powered by Mastery Gates, Electron-Flow Micro-Cards, 3-Tier Hint Ladders, and Confidence-Weighted SM-2.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0b0f17",
+  "theme_color": "#0b0f17",
+  "categories": ["education", "productivity"],
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

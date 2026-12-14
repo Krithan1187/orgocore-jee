@@ -1,0 +1,24 @@
+# Ignore environment & OS files
+.DS_Store
+Thumbs.db
+node_modules/
+.vercel/
+
+# Ignore VM home directory dotfiles & archives
+.android/
+.gradle/
+.gemini/
+.cache/
+.config/
+.local/
+.npm/
+.ssh/
+.bash*
+.profile
+.gitconfig
+.lesshst
+.python_history
+.viminfo
+upload/
+*.zip
+deploy.html
