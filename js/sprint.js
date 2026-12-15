@@ -1,4 +1,5 @@
 import { CHEMICAL_SVGS } from '../data/svgs.js';
+import { renderTextWithGlossary } from '../data/glossary.js';
 import { getCardSm2, recordRevealOutcome, commitSm2Grade } from './sm2.js';
 import { saveState } from './storage.js';
 
@@ -82,6 +83,10 @@ export function formatChemHTML(raw) {
   }
 
   return html;
+}
+
+export function formatRichChemHTML(raw, maxHighlights = 8) {
+  return renderTextWithGlossary(raw, formatChemHTML, maxHighlights);
 }
 
 const LETTERS = ['A', 'B', 'C', 'D'];
@@ -262,11 +267,20 @@ export class SprintController {
 
     // Metadata chips (hide trap badge until reveal so we don't spoil!)
     this.dom.moduleChip.textContent = item.module;
-    this.dom.typeChip.textContent = item.type === 'mcq_order' ? 'ORDERING' : 'CONCEPT / REAGENT';
+    const baseType = item.type === 'mcq_order' ? 'ORDERING' : 'CONCEPT / REAGENT';
+    const tierPrefix =
+      item.difficulty === 'easy'
+        ? 'FOUNDATION · '
+        : item.difficulty === 'medium'
+          ? 'APPLICATION · '
+          : item.difficulty === 'trap'
+            ? 'CHALLENGE · '
+            : '';
+    this.dom.typeChip.textContent = `${tierPrefix}${baseType}`;
     this.dom.trapChip.classList.add('is-hidden');
 
     // Prompt & inline SVG
-    this.dom.promptEl.innerHTML = formatChemHTML(item.prompt);
+    this.dom.promptEl.innerHTML = formatRichChemHTML(item.prompt, 8);
     const svgMarkup = CHEMICAL_SVGS[item.svgId] || '';
     this.dom.svgStage.innerHTML = svgMarkup;
 
@@ -297,8 +311,8 @@ export class SprintController {
     this.dom.hintStepIndicator.textContent = '0 / 2 hints used';
     this.dom.hint1Box.classList.add('is-hidden');
     this.dom.hint2Box.classList.add('is-hidden');
-    this.dom.hint1Text.innerHTML = formatChemHTML(item.hints[0]);
-    this.dom.hint2Text.innerHTML = formatChemHTML(item.hints[1]);
+    this.dom.hint1Text.innerHTML = formatRichChemHTML(item.hints[0], 5);
+    this.dom.hint2Text.innerHTML = formatRichChemHTML(item.hints[1], 5);
 
     // Reset Confidence & Reveal panels
     this.dom.confidencePanel.classList.remove('is-hidden', 'is-nudged');
@@ -464,7 +478,7 @@ export class SprintController {
 
     // Render intuitive 3–4 line solution
     this.dom.solutionNcertTag.textContent = item.ncertTag;
-    this.dom.solutionText.innerHTML = formatChemHTML(item.solution);
+    this.dom.solutionText.innerHTML = formatRichChemHTML(item.solution, 8);
 
     // Populate SM-2 interval labels & highlight recommended grade
     for (const grade of ['Again', 'Hard', 'Good', 'Easy']) {
@@ -573,6 +587,11 @@ export class SprintController {
     if (!this.isActive()) return;
     const modalOpen = !document.getElementById('modal-settings')?.classList.contains('is-hidden');
     if (modalOpen) return;
+    const glossaryOpen = !document.getElementById('glossary-popover')?.classList.contains('is-hidden');
+    if (glossaryOpen && e.key === 'Escape') return;
+    if (e.target?.closest?.('.chem-term') && (e.key === 'Enter' || e.code === 'Space' || e.key === ' ')) {
+      return;
+    }
 
     const tag = e.target?.tagName;
     if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;

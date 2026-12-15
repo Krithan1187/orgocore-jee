@@ -8,8 +8,11 @@ export function createDefaultState() {
     settings: {
       theme: 'dark',
       activePhase: 1,
-      overrideLock: false
+      overrideLock: false,
+      lessonMode: 'beginner' // 'beginner' | 'revision'
     },
+    lessonsProgress: {}, // { [lessonId]: true }
+    fadedProgress: {},   // { [fadedId]: true }
     mastery: {},
     sm2: {},
     trapVault: {},
@@ -29,6 +32,15 @@ function sanitizeLoadedState(raw) {
     base.settings.theme = raw.settings.theme === 'light' ? 'light' : 'dark';
     base.settings.activePhase = raw.settings.activePhase === 2 ? 2 : 1;
     base.settings.overrideLock = Boolean(raw.settings.overrideLock);
+    base.settings.lessonMode = raw.settings.lessonMode === 'revision' ? 'revision' : 'beginner';
+  }
+
+  if (raw.lessonsProgress && typeof raw.lessonsProgress === 'object' && !Array.isArray(raw.lessonsProgress)) {
+    base.lessonsProgress = { ...raw.lessonsProgress };
+  }
+
+  if (raw.fadedProgress && typeof raw.fadedProgress === 'object' && !Array.isArray(raw.fadedProgress)) {
+    base.fadedProgress = { ...raw.fadedProgress };
   }
 
   if (raw.mastery && typeof raw.mastery === 'object' && !Array.isArray(raw.mastery)) {

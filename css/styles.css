@@ -843,6 +843,520 @@ button {
   gap: 0.5rem;
 }
 
+.mc-stage-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   Stage A: Inline Tap-to-Decode Glossary Terms & Popover
+   ========================================================================== */
+
+.chem-term {
+  display: inline;
+  border-bottom: 1.5px dotted var(--accent-primary);
+  color: inherit;
+  cursor: pointer;
+  padding-bottom: 1px;
+  border-radius: 2px;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.chem-term:hover,
+.chem-term:focus-visible,
+.chem-term.is-open {
+  background-color: var(--accent-primary-soft);
+  color: var(--accent-primary);
+  outline: none;
+}
+
+.legend-dotted {
+  border-bottom: 1.5px dotted var(--accent-primary);
+  color: var(--text-primary);
+  font-weight: 600;
+  padding-bottom: 1px;
+}
+
+.glossary-popover {
+  position: fixed;
+  z-index: 90;
+  width: 336px;
+  max-width: calc(100vw - 1.5rem);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--accent-primary);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 0.95rem;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.48);
+}
+
+.glossary-pop-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-bottom: 0.45rem;
+}
+
+.glossary-cat-pill {
+  display: inline-block;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--accent-primary);
+  margin-bottom: 0.15rem;
+}
+
+.glossary-pop-title {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 700;
+  line-height: 1.28;
+}
+
+.glossary-close-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-elevated);
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+
+.glossary-close-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+.glossary-pop-def {
+  margin: 0 0 0.6rem;
+  font-size: 0.84rem;
+  line-height: 1.48;
+  color: var(--text-primary);
+}
+
+.glossary-pop-example {
+  padding: 0.55rem 0.7rem;
+  background-color: var(--bg-diagram);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+}
+
+.glossary-ex-label {
+  display: block;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent-amber);
+  margin-bottom: 0.16rem;
+}
+
+.glossary-pop-example p {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.42;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   Stage B: Contrasting-Case Lessons, Mode Switch & 1-Tap Self-Check
+   ========================================================================== */
+
+.mc-header-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.9rem;
+}
+
+.mc-header-row .mc-header {
+  margin-bottom: 0;
+}
+
+.lesson-mode-switch {
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  padding: 3px;
+  gap: 3px;
+}
+
+.lesson-mode-btn {
+  padding: 0.36rem 0.68rem;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1.25;
+  transition: background-color 130ms ease, color 130ms ease;
+}
+
+.lesson-mode-btn:hover {
+  color: var(--text-primary);
+}
+
+.lesson-mode-btn.is-active {
+  background-color: var(--accent-primary-soft);
+  color: var(--accent-primary);
+  font-weight: 700;
+}
+
+.contrast-case-pill {
+  display: inline-block;
+  margin-bottom: 0.45rem;
+  padding: 0.22rem 0.6rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-hairline);
+  color: var(--text-secondary);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.mc-intuition-block {
+  padding: 0.85rem 0.95rem;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  margin-bottom: 0.85rem;
+}
+
+.mc-intuition-text,
+.mc-revision-text {
+  margin: 0;
+  font-size: 0.91rem;
+  line-height: 1.54;
+  color: var(--text-primary);
+}
+
+.mc-revision-block {
+  padding: 0.85rem 0.95rem;
+  background-color: var(--accent-amber-soft);
+  border: 1px solid hsla(38, 92%, 56%, 0.35);
+  border-radius: var(--radius-md);
+  margin-bottom: 0.85rem;
+}
+
+.mc-block-label.is-amber-label {
+  color: var(--accent-amber);
+}
+
+.selfcheck-box {
+  margin-top: 1rem;
+  padding-top: 0.95rem;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.selfcheck-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.4rem;
+}
+
+.selfcheck-badge {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--accent-amber);
+}
+
+.selfcheck-badge.is-solved {
+  color: var(--accent-success);
+}
+
+.selfcheck-question {
+  margin: 0 0 0.65rem;
+  font-size: 0.93rem;
+  font-weight: 600;
+  line-height: 1.46;
+}
+
+.selfcheck-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.48rem;
+}
+
+.sc-option-btn {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.58rem 0.8rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  text-align: left;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  font-size: 0.87rem;
+  line-height: 1.42;
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+
+.sc-option-btn:hover:not(:disabled) {
+  border-color: var(--border-strong);
+  background-color: var(--bg-subtle);
+}
+
+.sc-option-btn.is-correct {
+  border-color: var(--accent-success);
+  background-color: var(--accent-success-soft);
+}
+
+.sc-option-btn.is-wrong {
+  border-color: var(--accent-trap);
+  background-color: var(--accent-trap-soft);
+}
+
+.sc-option-btn.is-nudged {
+  border-color: var(--accent-amber);
+}
+
+.selfcheck-feedback {
+  margin-top: 0.65rem;
+  padding: 0.68rem 0.85rem;
+  border-radius: var(--radius-md);
+  font-size: 0.85rem;
+  line-height: 1.46;
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-elevated);
+}
+
+.selfcheck-feedback.is-correct {
+  background-color: var(--accent-success-soft);
+  border-color: hsla(154, 66%, 46%, 0.4);
+  color: var(--text-primary);
+}
+
+.selfcheck-feedback.is-wrong {
+  background-color: var(--accent-trap-soft);
+  border-color: hsla(354, 80%, 62%, 0.4);
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   Stage C: Backward-Faded Worked Examples & Spot-the-Flaw Error Analysis
+   ========================================================================== */
+
+.hierarchy-banner {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  padding: 0.62rem 0.85rem;
+  margin-bottom: 0.75rem;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  font-size: 0.79rem;
+  color: var(--text-secondary);
+}
+
+.hierarchy-tag {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  padding: 0.16rem 0.46rem;
+  border-radius: 4px;
+  background-color: var(--accent-primary-soft);
+  color: var(--accent-primary);
+  white-space: nowrap;
+}
+
+.hierarchy-flow strong {
+  color: var(--text-primary);
+}
+
+.faded-level-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.45rem;
+  margin-bottom: 0.85rem;
+}
+
+.faded-level-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0.36rem 0.45rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  color: var(--text-muted);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.faded-level-pill.is-active {
+  background-color: var(--accent-primary-soft);
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+.faded-level-pill.is-done:not(.is-active) {
+  background-color: var(--accent-success-soft);
+  border-color: hsla(154, 66%, 46%, 0.4);
+  color: var(--accent-success);
+}
+
+.faded-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.65rem;
+}
+
+.faded-level-badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 0.2rem 0.54rem;
+  border-radius: 4px;
+  background-color: var(--accent-primary-soft);
+  color: var(--accent-primary);
+}
+
+.faded-level-badge.is-l2 {
+  background-color: var(--accent-amber-soft);
+  color: var(--accent-amber);
+}
+
+.faded-level-badge.is-l3 {
+  background-color: var(--accent-trap-soft);
+  color: var(--accent-trap);
+}
+
+.faded-skill-chip {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.faded-problem {
+  margin: 0 0 0.85rem;
+  font-size: 0.99rem;
+  font-weight: 600;
+  line-height: 1.48;
+}
+
+.faded-steps-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.58rem;
+}
+
+.faded-step-card {
+  padding: 0.75rem 0.9rem;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  transition: border-color 130ms ease, background-color 130ms ease;
+}
+
+.faded-step-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.28rem;
+}
+
+.faded-step-title {
+  font-size: 0.77rem;
+  font-weight: 700;
+  color: var(--accent-primary);
+}
+
+.faded-step-text {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.48;
+  color: var(--text-primary);
+}
+
+.faded-step-card.is-faded-slot {
+  background-color: var(--bg-diagram);
+  border: 1.5px dashed var(--accent-amber);
+}
+
+.faded-step-card.is-faded-slot .faded-step-title {
+  color: var(--accent-amber);
+}
+
+.faded-step-card.is-faded-slot .faded-step-text {
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+.faded-step-card.is-faded-solved {
+  background-color: var(--accent-success-soft);
+  border: 1px solid var(--accent-success);
+}
+
+.faded-step-card.is-faded-solved .faded-step-title {
+  color: var(--accent-success);
+}
+
+.faded-step-card.is-clickable-flaw {
+  cursor: pointer;
+}
+
+.faded-step-card.is-clickable-flaw:hover {
+  border-color: var(--border-strong);
+}
+
+.faded-step-card.is-suspected-flaw {
+  border-color: var(--accent-amber);
+  background-color: var(--accent-amber-soft);
+}
+
+.faded-step-card.is-flawed-step {
+  border-color: var(--accent-trap);
+  background-color: var(--accent-trap-soft);
+}
+
+.faded-step-card.is-flawed-step .faded-step-title {
+  color: var(--accent-trap);
+}
+
+.step-flaw-pill {
+  font-size: 0.66rem;
+  font-weight: 700;
+  padding: 0.1rem 0.42rem;
+  border-radius: 999px;
+  background-color: var(--bg-canvas);
+  color: var(--text-muted);
+  border: 1px solid var(--border-hairline);
+}
+
+.step-flaw-pill.is-flaw-confirmed {
+  background-color: var(--accent-trap);
+  border-color: var(--accent-trap);
+  color: #fff;
+}
+
 /* ==========================================================================
    View 3: Finite Sprint & Reagent Discriminator Arena
    ========================================================================== */
@@ -1713,5 +2227,38 @@ button {
 
   .mc-nav-pair .btn {
     flex: 1;
+  }
+
+  .mc-stage-actions {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .lesson-mode-switch {
+    width: 100%;
+  }
+
+  .lesson-mode-btn {
+    font-size: 0.73rem;
+    padding: 0.4rem 0.45rem;
+  }
+
+  .faded-level-strip {
+    gap: 0.32rem;
+  }
+
+  .faded-level-pill {
+    font-size: 0.68rem;
+    padding: 0.34rem 0.25rem;
+  }
+
+  .glossary-popover {
+    left: 0.75rem !important;
+    right: 0.75rem !important;
+    bottom: 0.75rem !important;
+    top: auto !important;
+    width: auto !important;
+    max-width: none !important;
   }
 }

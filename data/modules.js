@@ -1,17 +1,18 @@
 export const MODULES = [
   // =========================================================================
-  // PHASE 1: FOUNDATION SPRINT (Default Active)
+  // PHASE 1: FOUNDATION SPRINT — GOC SEQUENTIAL MASTERY SPINE (GOC 0 -> GOC 4)
   // =========================================================================
   {
-    id: 'p1-iupac',
+    id: 'p1-goc-zero',
     phase: 1,
-    name: 'IUPAC Nomenclature',
-    shortCode: 'P1.1',
-    group: 'foundation_entry',
-    isGocSpine: false,
+    name: 'GOC 0: Organic Language & Orbitals',
+    shortCode: 'GOC 0',
+    group: 'goc_spine',
+    isGocSpine: true,
+    spineOrder: 1,
     prerequisiteId: null,
-    ncertTag: 'Class 11 NCERT Ch. 8 · 1–2 Qs/Shift',
-    summary: 'Principal functional group hierarchy, ene-yne locant tie-breakers, and alicyclic suffixes.'
+    ncertTag: 'Zero-to-Hero Root · Start Here at 0%',
+    summary: 'Bond-line skeletons, implicit H, sp³/sp²/sp geometry, σ vs π bonds, δ+/δ− polarity, conjugation, positions, and curved arrows.'
   },
   {
     id: 'p1-goc-elec',
@@ -20,10 +21,10 @@ export const MODULES = [
     shortCode: 'GOC 1',
     group: 'goc_spine',
     isGocSpine: true,
-    spineOrder: 1,
-    prerequisiteId: null,
-    ncertTag: 'GOC Spine Gate 1 · Prerequisite Root',
-    summary: 'Inductive (±I), Mesomeric (±M), α-H Hyperconjugation, dipole vectors, and Steric Inhibition of Resonance (SIR).'
+    spineOrder: 2,
+    prerequisiteId: 'p1-goc-zero',
+    ncertTag: 'GOC Spine Gate 1 · Requires ≥80% in GOC 0',
+    summary: 'Inductive (±I) decay, Resonance (±M), Halogen 2p–3p paradox, α-H Hyperconjugation, |ΔH_hydrog|, SIR, and GOC priority hierarchy.'
   },
   {
     id: 'p1-goc-inter',
@@ -32,7 +33,7 @@ export const MODULES = [
     shortCode: 'GOC 2',
     group: 'goc_spine',
     isGocSpine: true,
-    spineOrder: 2,
+    spineOrder: 3,
     prerequisiteId: 'p1-goc-elec',
     ncertTag: 'GOC Spine Gate 2 · Requires ≥80% in GOC 1',
     summary: 'Carbocations (octet back-bonding, Bredt bridgehead), carbanions (3d-orbital & %s), and radical C–H BDE.'
@@ -44,7 +45,7 @@ export const MODULES = [
     shortCode: 'GOC 3',
     group: 'goc_spine',
     isGocSpine: true,
-    spineOrder: 3,
+    spineOrder: 4,
     prerequisiteId: 'p1-goc-inter',
     ncertTag: 'GOC Spine Gate 3 · Requires ≥80% in GOC 2',
     summary: 'Conjugate-base charge dispersion, ortho-effect, aqueous vs gas-phase amines, and NaHCO3 effervescence.'
@@ -56,16 +57,31 @@ export const MODULES = [
     shortCode: 'GOC 4',
     group: 'goc_spine',
     isGocSpine: true,
-    spineOrder: 4,
+    spineOrder: 5,
     prerequisiteId: 'p1-goc-acid',
     ncertTag: 'GOC Spine Gate 4 · Requires ≥80% in GOC 3',
     summary: 'Hückel (4n+2)π vs 4nπ anti-aromatic vs non-planar COT, heterocycle lone-pair orbitals, and quasi-aromatics.'
+  },
+
+  // =========================================================================
+  // PHASE 1: HIGH-ROI INDEPENDENT NCERT CHAPTERS
+  // =========================================================================
+  {
+    id: 'p1-iupac',
+    phase: 1,
+    name: 'IUPAC Nomenclature',
+    shortCode: 'P1.6',
+    group: 'foundation_parallel',
+    isGocSpine: false,
+    prerequisiteId: null,
+    ncertTag: 'Class 11 NCERT Ch. 8 · 1–2 Qs/Shift',
+    summary: 'Principal functional group hierarchy, ene-yne locant tie-breakers, and alicyclic suffixes.'
   },
   {
     id: 'p1-isom',
     phase: 1,
     name: 'Basic Isomerism',
-    shortCode: 'P1.6',
+    shortCode: 'P1.7',
     group: 'foundation_parallel',
     isGocSpine: false,
     prerequisiteId: null,
@@ -76,7 +92,7 @@ export const MODULES = [
     id: 'p1-bio',
     phase: 1,
     name: 'Biomolecules (NCERT)',
-    shortCode: 'P1.7',
+    shortCode: 'P1.8',
     group: 'foundation_parallel',
     isGocSpine: false,
     prerequisiteId: null,
@@ -87,7 +103,7 @@ export const MODULES = [
     id: 'p1-poc',
     phase: 1,
     name: 'Purification & POC Basics',
-    shortCode: 'P1.8',
+    shortCode: 'P1.9',
     group: 'foundation_parallel',
     isGocSpine: false,
     prerequisiteId: null,

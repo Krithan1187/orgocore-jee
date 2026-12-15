@@ -1,5 +1,355 @@
 export const CURRICULUM_ITEMS = [
   // =========================================================================
+  // PHASE 1 — MODULE 0: GOC 0: Organic Language & Orbitals (15 Graded Items)
+  // 5 Easy -> 5 Medium -> 5 JEE Main Traps
+  // =========================================================================
+  {
+    "id": "goc-zero-001",
+    "phase": 1,
+    "module": "GOC 0: Organic Language & Orbitals",
+    "type": "mcq_concept",
+    "difficulty": "easy",
+    "isTrap": false,
+    "prompt": "In the bond-line structure of 3-methylpent-1-en-4-yne, H₂C=CH–CH(CH₃)–C≡CH, how many implicit hydrogens sit on C-3 (the branched CH) and C-4 (the internal alkyne carbon), and what is the molecular formula?",
+    "svgId": "q_goc0_skeletal_alkyne",
+    "options": [
+      "1 H on C-3, 0 H on C-4; formula C₆H₈",
+      "2 H on C-3, 1 H on C-4; formula C₆H₁₀",
+      "1 H on C-3, 1 H on C-4; formula C₆H₉",
+      "0 H on C-3, 0 H on C-4; formula C₆H₆"
+    ],
+    "correctIndex": 0,
+    "hints": [
+      "Neutral carbon always forms 4 total covalent bonds: Implicit H = 4 − (visible bond lines touching that carbon).",
+      "C-3 has 3 single C–C lines (4 − 3 = 1 H), while C-4 has 1 single line + 3 triple-bond lines = 4 lines (4 − 4 = 0 H)."
+    ],
+    "solution": "1 H on C-3, 0 H on C-4, and formula C₆H₈ (2 + 1 + 1 + 3 + 0 + 1 = 8 H across 6 carbons). Always count every line of a triple bond toward carbon's valency of 4.",
+    "ncertTag": "GOC 0 Foundation — Bond-Line Implicit Hydrogen Counting"
+  },
+  {
+    "id": "goc-zero-002",
+    "phase": 1,
+    "module": "GOC 0: Organic Language & Orbitals",
+    "type": "mcq_concept",
+    "difficulty": "easy",
+    "isTrap": false,
+    "prompt": "Moving left-to-right along CH₃–CH=CH–C≡N, what is the hybridization sequence of the four carbon atoms (C4 → C3 → C2 → C1)?",
+    "svgId": "q_goc0_skeletal_alkyne",
+    "options": [
+      "sp³, sp², sp², sp",
+      "sp³, sp³, sp², sp",
+      "sp², sp², sp, sp",
+      "sp³, sp², sp, sp"
+    ],
+    "correctIndex": 0,
+    "hints": [
+      "Count how many π-bonds touch each neutral carbon atom: 0 π → sp³; 1 π → sp²; 2 π → sp.",
+      "–CH₃ has 0 π (sp³); each carbon of –CH=CH– has 1 π (sp²); the –C≡N carbon has 2 π bonds (sp, 180° linear)."
+    ],
+    "solution": "sp³, sp², sp², sp. Methyl carbon has 4 σ bonds (sp³); both alkene carbons have 3 σ + 1 π (sp²); nitrile carbon has 2 σ + 2 π (sp).",
+    "ncertTag": "Class 11 NCERT Ch. 8 — Carbon Hybridization Sequence"
+  },
+  {
+    "id": "goc-zero-003",
+    "phase": 1,
+    "module": "GOC 0: Organic Language & Orbitals",
+    "type": "mcq_concept",
+    "difficulty": "easy",
+    "isTrap": false,
+    "prompt": "Count the total number of σ (sigma) bonds and π (pi) bonds in Acrylonitrile, H₂C=CH–C≡N:",
+    "svgId": "q_goc0_skeletal_alkyne",
+    "options": [
+      "3 σ and 3 π",
+      "6 σ and 3 π",
+      "5 σ and 4 π",
+      "7 σ and 2 π"
+    ],
+    "correctIndex": 1,
+    "hints": [
+      "Do not forget the three C–H single bonds! Alternatively, for any acyclic molecule, Total σ bonds = (Total atoms − 1).",
+      "Acrylonitrile (C₃H₃N) has 3 + 3 + 1 = 7 atoms ⇒ 6 σ bonds; C=C contributes 1 π and C≡N contributes 2 π ⇒ 3 π bonds."
+    ],
+    "solution": "6 σ and 3 π bonds. Three C–H + two C–C + one C–N give 6 σ bonds; one C=C double bond (1 π) plus one C≡N triple bond (2 π) give 3 π bonds.",
+    "ncertTag": "Class 11 NCERT — σ and π Bond Counting"
+  },
+  {
+    "id": "goc-zero-004",
+    "phase": 1,
+    "module": "GOC 0: Organic Language & Orbitals",
+    "type": "mcq_concept",
+    "difficulty": "easy",
+    "isTrap": false,
+    "prompt": "In Bromomethane (CH₃–Br) and Formaldehyde (H₂C=O), what partial charge sits on the carbon atom in each molecule?",
+    "svgId": "cc_goc0_polarity_lp",
+    "options": [
+      "δ− in CH₃Br and δ+ in H₂C=O",
+      "δ+ in BOTH molecules, because both Br and O are more electronegative than Carbon (making both carbons electrophilic)",
+      "δ− in BOTH molecules",
+      "Zero partial charge because all C–Br and C=O bonds are purely nonpolar"
+    ],
+    "correctIndex": 1,
+    "hints": [
+      "Compare Pauling electronegativity: O (3.5) > Br (2.8) > C (2.5).",
+      "Both bromine (via σ pull) and oxygen (via σ + strong π polarization) pull shared electron density away from carbon, leaving carbon δ+."
+    ],
+    "solution": "Carbon is δ+ (electrophilic) in both CH₃–Br and H₂C=O because Br and O outpull carbon in electronegativity, inviting attack by electron-rich nucleophiles.",
+    "ncertTag": "GOC 0 Foundation — Bond Polarity & Electrophilic Carbon"
+  },
+  {
+    "id": "goc-zero-005",
+    "phase": 1,
+    "module": "GOC 0: Organic Language & Orbitals",
+    "type": "mcq_concept",
+    "difficulty": "easy",
+    "isTrap": false,
+    "prompt": "In p-Nitrotoluene (1-methyl-4-nitrobenzene), what is the correct positional name for the three hydrogens on the –CH₃ group and the relative ring relationship between –CH₃ and –NO₂?",
+    "svgId": "cc_goc0_positions",
+    "options": [
+      "Aryl hydrogens; ortho (1,2) relationship",
+      "Benzylic hydrogens (on sp³ Cα attached to benzene); para (1,4) relationship",
+      "Vinylic hydrogens; meta (1,3) relationship",
+      "Allylic hydrogens; ipso relationship"
+    ],
+    "correctIndex": 1,
+    "hints": [
+      "Distinguish hydrogens directly ON the benzene ring (aryl) from hydrogens on the sp³ carbon attached one bond outside the ring.",
+      "Substituents opposite each other at C-1 and C-4 on benzene sit in a para relationship."
+    ],
+    "solution": "The –CH₃ hydrogens sit on the sp³ carbon directly attached to benzene (benzylic hydrogens), and C-1/C-4 substituents sit para to one another.",
+    "ncertTag": "GOC 0 Foundation — Benzylic & Ortho/Meta/Para Addresses"
+  },
+  {
+    "id": "goc-zero-006",
+    "phase": 1,
+    "module": "GOC 0: Organic Language & Orbitals",
+    "type": "mcq_concept",
+    "difficulty": "medium",
+    "isTrap": false,
+    "prompt": "Which row accurately matches valence electron count, carbon hybridization, and geometry for Methyl carbocation (CH₃⁺) versus Methyl carbanion (:CH₃⁻)?",
+    "svgId": "q_goc0_intermediates",
+    "options": [
+      "CH₃⁺: 6e⁻, sp³ tetrahedral;  :CH₃⁻: 8e⁻, sp² planar",
+      "CH₃⁺: 6e⁻, sp² trigonal planar;  :CH₃⁻: 8e⁻, sp³ trigonal pyramidal",
+      "CH₃⁺: 8e⁻, sp² planar;  :CH₃⁻: 6e⁻, sp³ pyramidal",
+      "Both are 7e⁻ sp² planar intermediates"
+    ],
+    "correctIndex": 1,
+    "hints": [
+      "Count steric domains (σ-bonds + lone pairs): CH₃⁺ has 3 σ-bonds + 0 lone pairs; :CH₃⁻ has 3 σ-bonds + 1 lone pair.",
+      "3 domains = sp² trigonal planar (with 1 empty 2p orbital, 6 valence e⁻); 4 domains = sp³ trigonal pyramidal (isoelectronic with NH₃, 8 valence e⁻)."
+    ],
+    "solution": "CH₃⁺ holds 6 valence electrons across 3 σ-bonds (sp² planar, empty 2p). :CH₃⁻ holds 8 valence electrons across 3 σ-bonds + 1 lone pair (sp³ trigonal pyramidal).",
+    "ncertTag": "Class 11 NCERT GOC — Carbocation vs Carbanion Geometry"
+  },
+  {
+    "id": "goc-zero-007",
+    "phase": 1,
+    "module": "GOC 0: Organic Language & Orbitals",
+    "type": "mcq_concept",
+    "difficulty": "medium",
+    "isTrap": false,
+    "prompt": "Among (I) H₂C=CH–CH=CH₂, (II) H₂C=CH–CH₂–CH=CH₂, (III) H₂C=CH–OCH₃, and (IV) H₂C=CH–CH₂–CH₂⁺, which have a CONJUGATED π/p-orbital system?",
+    "svgId": "q_goc0_conjugation_pairs",
+    "options": [
+      "Only (I)",
+      "(I) and (III) only",
+      "(I), (II), and (IV)",
+      "All four: (I), (II), (III), and (IV)"
+    ],
+    "correctIndex": 1,
+    "hints": [
+      "Check whether every contiguous atom between the two groups possesses an aligned p-orbital (separated by EXACTLY ONE single bond).",
+      "(I) is π–σ–π and (III) is π–σ–lone pair (oxygen places a lone pair in 2p); both (II) and (IV) contain an insulating sp³ –CH₂– carbon with zero p-orbitals!"
+    ],
+    "solution": "(I) and (III) only. Buta-1,3-diene (π–σ–π) and methyl vinyl ether (π–σ–lone pair) have unbroken parallel p-orbital chains; an intervening sp³ –CH₂– breaks conjugation in (II) and (IV).",
+    "ncertTag": "GOC 0 Application — Spotting True Conjugation Patterns"
+  },
+  {
+    "id": "goc-zero-008",
+    "phase": 1,
+    "module": "GOC 0: Organic Language & Orbitals",
+    "type": "mcq_concept",
+    "difficulty": "medium",
+    "isTrap": false,
+    "prompt": "In the molecule carrying top –CH₂–Br (site a) on a benzene ring and para substituent –CH₂–CH=CH–Cl (where site b is –CH₂– and site c is =CH–Cl), classify halides at (a) and (c):",
+    "svgId": "q_goc0_positions_map",
+    "options": [
+      "(a) is an aryl bromide; (c) is an allylic chloride",
+      "(a) is a benzylic bromide (sp³ C); (c) is a vinylic chloride (sp² C directly on C=C)",
+      "Both (a) and (c) are allylic halides",
+      "(a) is a benzylic bromide; (c) is an aryl chloride"
+    ],
+    "correctIndex": 1,
+    "hints": [
+      "Check the hybridization of the carbon directly holding each halogen atom!",
+      "At (a), Br sits on an sp³ –CH₂– attached to benzene (benzylic). At (c), Cl sits directly ON the sp² carbon of C=C (vinylic)."
+    ],
+    "solution": "Site (a) –CH₂–Br is a benzylic halide (fast SN1 ionization), whereas site (c) =CH–Cl is a vinylic halide (sp² C–Cl partial double bond, unreactive in SN1/SN2).",
+    "ncertTag": "Class 12 NCERT Ch. 6 — Benzylic vs Vinylic Classification"
+  },
+  {
+    "id": "goc-zero-009",
+    "phase": 1,
+    "module": "GOC 0: Organic Language & Orbitals",
+    "type": "mcq_concept",
+    "difficulty": "medium",
+    "isTrap": false,
+    "prompt": "When hydroxide ion (HO⁻) attacks the carbonyl carbon of Ethanal (CH₃–CH=O), which pair of curved arrows accurately depicts the nucleophilic addition step?",
+    "svgId": "q_goc0_arrow_options",
+    "options": [
+      "Arrow 1: C=O carbon → HO⁻; Arrow 2: O → C",
+      "Arrow 1: HO⁻ lone pair → δ+ carbonyl carbon; Arrow 2: C=O π-bond → carbonyl oxygen (forming tetrahedral alkoxide O⁻)",
+      "Arrow 1: HO⁻ lone pair → δ+ carbonyl carbon only (leaving 5 bonds on carbon)",
+      "Arrow 1: Aldehyde C–H σ-bond → HO⁻; Arrow 2: C=O stays intact"
+    ],
+    "correctIndex": 1,
+    "hints": [
+      "Start Arrow 1 at the electron-rich nucleophile (HO⁻ lone pair) and point at the δ+ carbonyl carbon.",
+      "Because carbonyl carbon already has 4 bonds (8e⁻), a second simultaneous arrow MUST push the weak C=O π-pair onto electronegative oxygen to preserve the octet rule!"
+    ],
+    "solution": "HO⁻ lone pair attacks the δ+ carbonyl carbon while the C=O π-bond simultaneously shifts onto oxygen as a third lone pair (CH₃–CH(O⁻)OH), keeping carbon at 8 valence electrons.",
+    "ncertTag": "GOC 0 Application — Curved Arrow & Octet Conservation"
+  },
+  {
+    "id": "goc-zero-010",
+    "phase": 1,
+    "module": "GOC 0: Organic Language & Orbitals",
+    "type": "mcq_concept",
+    "difficulty": "medium",
+    "isTrap": false,
+    "prompt": "How many total non-bonding LONE PAIRS of electrons are present on one molecule of Urea, H₂N–C(=O)–NH₂?",
+    "svgId": "lassaigne_substrates",
+    "options": [
+      "2 lone pairs",
+      "3 lone pairs",
+      "4 lone pairs (1 on each nitrogen + 2 on the carbonyl oxygen)",
+      "6 lone pairs"
+    ],
+    "correctIndex": 2,
+    "hints": [
+      "Use neutral valence electrons: Nitrogen (Group 15, 5 valence e⁻) makes 3 covalent bonds; Oxygen (Group 16, 6 valence e⁻) makes 2 covalent bonds.",
+      "Each –NH₂ nitrogen holds (5 − 3)/2 = 1 lone pair (2 total); carbonyl =O holds (6 − 2)/2 = 2 lone pairs → 2 + 2 = 4 lone pairs."
+    ],
+    "solution": "4 lone pairs (8 non-bonding electrons): 1 lone pair on each of the two –NH₂ nitrogens plus 2 lone pairs on the carbonyl oxygen; carbon has 4 bonds and 0 lone pairs.",
+    "ncertTag": "GOC 0 Application — Counting Hidden Heteroatom Lone Pairs"
+  },
+  {
+    "id": "goc-zero-011",
+    "phase": 1,
+    "module": "GOC 0: Organic Language & Orbitals",
+    "type": "mcq_concept",
+    "difficulty": "trap",
+    "isTrap": true,
+    "prompt": "What is the actual hybridization and geometry of the Nitrogen atom in Acetamide, CH₃–C(=O)–NH₂?",
+    "svgId": "q_goc0_tcne_amide",
+    "options": [
+      "sp³ trigonal pyramidal, because nitrogen has 3 σ-bonds and 1 lone pair",
+      "sp² trigonal planar, because nitrogen's lone pair occupies an unhybridized 2p orbital to conjugate (+M) with the adjacent C=O group",
+      "sp linear, due to H-bonding with oxygen",
+      "sp³d seesaw"
+    ],
+    "correctIndex": 1,
+    "hints": [
+      "Beware of counting '3 σ + 1 lone pair = 4 → sp³' blindly! Check what sits one single bond away from –NH₂.",
+      "Whenever a lone pair sits adjacent to a π-system (C=O or benzene), it delocalizes into a parallel 2p orbital (CH₃–C(O⁻)=NH₂⁺), leaving 3 planar sp² hybrids!"
+    ],
+    "solution": "sp² trigonal planar! Amide resonance [–C(=O)–NH₂ ↔ –C(O⁻)=NH₂⁺] places nitrogen's lone pair in a 2p orbital parallel to C=O, creating partial C=N double-bond character and planar peptide geometry.",
+    "ncertTag": "Classic JEE Main Trap — Conjugated Amide Nitrogen sp² Hybridization"
+  },
+  {
+    "id": "goc-zero-012",
+    "phase": 1,
+    "module": "GOC 0: Organic Language & Orbitals",
+    "type": "mcq_concept",
+    "difficulty": "trap",
+    "isTrap": true,
+    "prompt": "In Allene (propadiene, H₂C=C=CH₂), what are the hybridizations of the three carbons and the spatial relationship of the four hydrogen atoms?",
+    "svgId": "q_goc0_tcne_amide",
+    "options": [
+      "All three carbons are sp², and all 7 atoms lie flat in one plane",
+      "Terminal carbons are sp², central carbon is sp, and the two terminal CH₂ planes lie PERPENDICULAR (90°) to each other (non-planar!)",
+      "All three carbons are sp, and all atoms lie on a straight line",
+      "Terminal carbons are sp³ and central carbon is sp²"
+    ],
+    "correctIndex": 1,
+    "hints": [
+      "Count the π-bonds attached directly to the CENTRAL carbon (=C=): it forms TWO π-bonds!",
+      "Forming two π-bonds uses two mutually perpendicular p-orbitals (p_x and p_y) on the central sp carbon, twisting the left CH₂ plane 90° relative to the right CH₂ plane!"
+    ],
+    "solution": "Terminal carbons = sp² (1 π each); Central carbon = sp (2 π bonds). Because the central carbon's p_x and p_y π-bonds are orthogonal, the two CH₂ groups lie in perpendicular 90° planes (non-planar molecule!).",
+    "ncertTag": "JEE Main Classic — Allene sp Central Carbon & Non-Planar 90° Twist"
+  },
+  {
+    "id": "goc-zero-013",
+    "phase": 1,
+    "module": "GOC 0: Organic Language & Orbitals",
+    "type": "mcq_concept",
+    "difficulty": "trap",
+    "isTrap": true,
+    "prompt": "In Tetracyanoethylene, (NC)₂C=C(CN)₂, what are the total counts of σ bonds, π bonds, and the ratio (σ : π)?",
+    "svgId": "q_goc0_tcne_amide",
+    "options": [
+      "9 σ, 5 π (ratio 9 : 5)",
+      "9 σ, 9 π (ratio 1 : 1)",
+      "5 σ, 9 π (ratio 5 : 9)",
+      "8 σ, 8 π (ratio 1 : 1)"
+    ],
+    "correctIndex": 1,
+    "hints": [
+      "Count total atoms in acyclic C₆N₄ (6 carbons + 4 nitrogens, ZERO hydrogens!) to get σ bonds via (N_atoms − 1).",
+      "10 atoms − 1 = 9 σ bonds (one C=C σ + four C–CN σ + four C≡N σ). For π bonds: 1 from central C=C + (4 × 2) from four –C≡N triple bonds = 9 π!"
+    ],
+    "solution": "9 σ bonds and 9 π bonds (exact 1 : 1 ratio). Central C=C has 1σ + 1π, four single C–C bonds add 4σ, and four –C≡N triple bonds add 4σ + 8π → 9σ and 9π.",
+    "ncertTag": "JEE Main PYQ Classic — Tetracyanoethylene 9σ : 9π Trap"
+  },
+  {
+    "id": "goc-zero-014",
+    "phase": 1,
+    "module": "GOC 0: Organic Language & Orbitals",
+    "type": "mcq_concept",
+    "difficulty": "trap",
+    "isTrap": true,
+    "prompt": "Compare curved-arrow Move I (H₂C=CH₂ + H–Br → CH₃CH₂⁺ + Br⁻) and Move II (pushing π-electrons of H₂C=CH–N⁺(CH₃)₃ to form ⁺H₂C–CH=N⁺(CH₃)₃). Which statement is true?",
+    "svgId": "q_goc0_arrow_options",
+    "options": [
+      "Both Move I and Move II are valid electron-flow steps",
+      "Move I is valid, whereas Move II is ILLEGAL because Period-2 Nitrogen already has 8 valence electrons (4 bonds) and lacks 2d orbitals to hold 10 electrons",
+      "Move II is valid because positively charged nitrogen always exhibits −M resonance",
+      "Neither move is valid"
+    ],
+    "correctIndex": 1,
+    "hints": [
+      "Count how many covalent bonds and valence electrons Nitrogen would hold in ⁺H₂C–CH=N⁺(CH₃)₃!",
+      "Three –CH₃ bonds + one C=N double bond = 5 covalent bonds (10 electrons) on a second-period Nitrogen atom—physically impossible!"
+    ],
+    "solution": "Move I is valid, while Move II violates the Period-2 octet limit (max 8e⁻ / 4 bonds on C, N, O, F). Consequently, –N⁺(CH₃)₃ has ZERO −M resonance and withdraws purely by −I!",
+    "ncertTag": "JEE Main GOC Trap — Period-2 Pentavalent Octet Violation"
+  },
+  {
+    "id": "goc-zero-015",
+    "phase": 1,
+    "module": "GOC 0: Organic Language & Orbitals",
+    "type": "mcq_concept",
+    "difficulty": "trap",
+    "isTrap": true,
+    "prompt": "Contrast the chemical role of the methyl carbon in Methyl bromide (CH₃–Br) versus Methylmagnesium bromide (CH₃–MgBr, Grignard reagent):",
+    "svgId": "cc_goc0_polarity_lp",
+    "options": [
+      "In both molecules, the CH₃ carbon is δ+ and acts as an electrophile",
+      "In CH₃–Br, C is δ+ (electrophile); in CH₃–MgBr, polarity reverses so C is δ− (strong nucleophile and strong Brønsted base!)",
+      "In CH₃–Br, C is δ−; in CH₃–MgBr, C is δ+",
+      "CH₃–MgBr reacts strictly as a neutral free radical in water"
+    ],
+    "correctIndex": 1,
+    "hints": [
+      "Compare carbon's electronegativity (2.5) against non-metal Bromine (2.8) versus electropositive metal Magnesium (1.2).",
+      "Carbon outpulls Magnesium strongly, turning the CH₃–Mg bond nearly carbanionic (H₃Cδ− — MgBrδ+)!"
+    ],
+    "solution": "Attaching Mg reverses carbon's polarity (umpolung): CH₃–Br has an electrophilic δ+ carbon, whereas CH₃–MgBr has a carbanionic δ− carbon that attacks δ+ carbonyls and deprotonates water/alcohols.",
+    "ncertTag": "NCERT Grignard Foundation — Carbon Polarity Reversal Trap"
+  },
+
+  // =========================================================================
   // PHASE 1 — MODULE 1: IUPAC Nomenclature (6 Items)
   // =========================================================================
   {
@@ -136,13 +486,15 @@ export const CURRICULUM_ITEMS = [
   },
 
   // =========================================================================
-  // PHASE 1 — MODULE 2: GOC: Electronic Effects (7 Items)
+  // PHASE 1 — MODULE 2: GOC: Electronic Effects (20 Graded Items)
+  // 6 Foundation (easy) -> 7 Application (medium) -> 7 Classic JEE Main Traps (trap)
   // =========================================================================
   {
     "id": "goc-elec-001",
     "phase": 1,
     "module": "GOC: Electronic Effects",
     "type": "mcq_concept",
+    "difficulty": "trap",
     "isTrap": true,
     "prompt": "Why is –Cl on chlorobenzene ortho/para-directing in electrophilic aromatic substitution despite being ring-deactivating?",
     "svgId": "halogen_chlorobenzene",
@@ -165,6 +517,7 @@ export const CURRICULUM_ITEMS = [
     "phase": 1,
     "module": "GOC: Electronic Effects",
     "type": "mcq_order",
+    "difficulty": "medium",
     "isTrap": true,
     "prompt": "Arrange the isomeric C₄H₈ alkenes in decreasing order of thermodynamic stability: (I) trans-but-2-ene, (II) 2-methylpropene, (III) cis-but-2-ene, (IV) but-1-ene.",
     "svgId": "alkene_isomers_hoh",
@@ -187,6 +540,7 @@ export const CURRICULUM_ITEMS = [
     "phase": 1,
     "module": "GOC: Electronic Effects",
     "type": "mcq_order",
+    "difficulty": "easy",
     "isTrap": false,
     "prompt": "Compare C–Cl bond lengths in: (I) Chlorobenzene, (II) Ethyl chloride (CH₃CH₂Cl). Which statement is factually accurate?",
     "svgId": "c_cl_bond_lengths",
@@ -209,6 +563,7 @@ export const CURRICULUM_ITEMS = [
     "phase": 1,
     "module": "GOC: Electronic Effects",
     "type": "mcq_concept",
+    "difficulty": "trap",
     "isTrap": true,
     "prompt": "Compare the C(ring)–NO₂ bond length 'a' in N,N-dimethyl-4-nitroaniline (I) with bond length 'b' in 3,5-dimethyl-N,N-dimethyl-4-nitroaniline (II).",
     "svgId": "sir_nitroaniline",
@@ -231,6 +586,7 @@ export const CURRICULUM_ITEMS = [
     "phase": 1,
     "module": "GOC: Electronic Effects",
     "type": "mcq_concept",
+    "difficulty": "trap",
     "isTrap": true,
     "prompt": "Which of the following para-disubstituted or symmetrical molecules possesses a NON-ZERO net dipole moment (μ ≠ 0)?",
     "svgId": "para_dipole_phenols",
@@ -253,6 +609,7 @@ export const CURRICULUM_ITEMS = [
     "phase": 1,
     "module": "GOC: Electronic Effects",
     "type": "mcq_order",
+    "difficulty": "easy",
     "isTrap": false,
     "prompt": "Which sequence correctly represents decreasing −I (electron-withdrawing inductive) power?",
     "svgId": "halogen_chlorobenzene",
@@ -275,7 +632,8 @@ export const CURRICULUM_ITEMS = [
     "phase": 1,
     "module": "GOC: Electronic Effects",
     "type": "mcq_order",
-    "isTrap": true,
+    "difficulty": "medium",
+    "isTrap": false,
     "prompt": "Arrange the following groups in decreasing order of +M (electron-donating resonance) strength when attached to a benzene ring:",
     "svgId": "halogen_chlorobenzene",
     "options": [
@@ -291,6 +649,305 @@ export const CURRICULUM_ITEMS = [
     ],
     "solution": "–O⁻ > –NH₂ > –OH > –NHCOCH₃. Anionic –O⁻ donates strongest; neutral N beats more electronegative O; amide cross-conjugation weakens –NHCOCH₃.",
     "ncertTag": "GOC / EAS — Activating Group +M Strength Order"
+  },
+  {
+    "id": "goc-elec-008",
+    "phase": 1,
+    "module": "GOC: Electronic Effects",
+    "type": "mcq_order",
+    "difficulty": "easy",
+    "isTrap": false,
+    "prompt": "Arrange in decreasing order of acidic strength: (I) 2-Fluorobutanoic acid, (II) 3-Fluorobutanoic acid, (III) 4-Fluorobutanoic acid, (IV) Butanoic acid.",
+    "svgId": "q_goc1_fluorobutanoic_series",
+    "options": [
+      "III > II > I > IV",
+      "I > II > III > IV",
+      "I > III > II > IV",
+      "IV > III > II > I"
+    ],
+    "correctIndex": 1,
+    "hints": [
+      "Fluorine stabilizes the carboxylate conjugate base (–COO⁻) purely via −I inductive pull through the σ-chain.",
+      "Because σ-inductive pull decays sharply with every intervening carbon atom, closer F = stronger acid!"
+    ],
+    "solution": "I > II > III > IV. Inductive −I stabilization decreases rapidly with distance along the carbon chain (C-2 >> C-3 > C-4 > unsubstituted).",
+    "ncertTag": "Class 12 NCERT — Inductive Distance Decay"
+  },
+  {
+    "id": "goc-elec-009",
+    "phase": 1,
+    "module": "GOC: Electronic Effects",
+    "type": "mcq_order",
+    "difficulty": "easy",
+    "isTrap": false,
+    "prompt": "Which sequence correctly gives the decreasing +I (electron-releasing inductive) order of alkyl groups and hydrogen isotopes?",
+    "svgId": "cc_goc1_hyperconj_count",
+    "options": [
+      "–CH₃ > –CH₂CH₃ > –CH(CH₃)₂ > –C(CH₃)₃ > –H > –D",
+      "–C(CH₃)₃ > –CH(CH₃)₂ > –CH₂CH₃ > –CH₃ > –D > –H",
+      "–C(CH₃)₃ > –CH(CH₃)₂ > –CH₂CH₃ > –CH₃ > –H > –D",
+      "–D > –H > –CH₃ > –C(CH₃)₃"
+    ],
+    "correctIndex": 1,
+    "hints": [
+      "More methyl branches feeding σ-electron density into the central sp³ carbon increase +I electron release (3° > 2° > 1° > methyl).",
+      "Between isotopes Deuterium (–D) and Protium (–H), heavier D has lower zero-point vibrational amplitude and a slightly shorter average bond length, making –D slightly more +I than –H."
+    ],
+    "solution": "–C(CH₃)₃ > –CH(CH₃)₂ > –CH₂CH₃ > –CH₃ > –D > –H. Branched alkyls push more σ-density, and heavier hydrogen isotopes (–T > –D > –H) show slightly stronger +I release.",
+    "ncertTag": "GOC Foundation — Alkyl & Isotope +I Hierarchy"
+  },
+  {
+    "id": "goc-elec-010",
+    "phase": 1,
+    "module": "GOC: Electronic Effects",
+    "type": "mcq_concept",
+    "difficulty": "easy",
+    "isTrap": false,
+    "prompt": "Count the exact number of hyperconjugable α-hydrogens in (I) 1-Methylcyclohexene and (II) Methylenecyclohexane (cyclohexane with exocyclic =CH₂):",
+    "svgId": "q_goc1_alpha_h_cyclo",
+    "options": [
+      "(I) has 5 α-H; (II) has 6 α-H",
+      "(I) has 7 α-H; (II) has 4 α-H",
+      "(I) has 8 α-H; (II) has 6 α-H",
+      "(I) has 3 α-H; (II) has 2 α-H"
+    ],
+    "correctIndex": 1,
+    "hints": [
+      "Circle the two sp² carbons of C=C first, then walk ONE single bond out to every directly attached sp³ carbon (Cα).",
+      "In (I), C=C touches –CH₃ (3 H), ring C-6 (2 H), and ring C-3 (2 H) ⇒ 7 α-H. In (II), C=CH₂ touches only ring C-2 (2 H) and ring C-6 (2 H) ⇒ 4 α-H (=CH₂ hydrogens are vinylic = 0)."
+    ],
+    "solution": "(I) has 7 α-hydrogens (3 + 2 + 2) and (II) has 4 α-hydrogens (2 + 2), making endocyclic 1-methylcyclohexene more stable than exocyclic methylenecyclohexane.",
+    "ncertTag": "GOC Foundation — Endocyclic vs Exocyclic α-H Counting"
+  },
+  {
+    "id": "goc-elec-011",
+    "phase": 1,
+    "module": "GOC: Electronic Effects",
+    "type": "mcq_concept",
+    "difficulty": "easy",
+    "isTrap": false,
+    "prompt": "Which set contains ONLY −M (electron-withdrawing resonance / mesomeric) groups when attached to a benzene ring?",
+    "svgId": "cc_goc1_benzene_mpush_mpull",
+    "options": [
+      "–NO₂, –CN, –CHO, –COCH₃",
+      "–NO₂, –OCH₃, –CN, –COOH",
+      "–NH₂, –OH, –Cl, –OCH₃",
+      "–CN, –NHCOCH₃, –CHO, –F"
+    ],
+    "correctIndex": 0,
+    "hints": [
+      "A −M group has an atom attached to the ring that is double- or triple-bonded to a MORE electronegative atom (like =O or ≡N) without donating a lone pair into the ring.",
+      "Eliminate any set containing lone-pair +M donors like –OCH₃, –NH₂, –OH, –Cl, –F, or –NHCOCH₃."
+    ],
+    "solution": "–NO₂ (–N⁺(=O)O⁻), –C≡N, –CH=O, and –C(=O)CH₃ all contain π-bonds to electronegative O/N that pull ring π-density outward (−M, meta-directing).",
+    "ncertTag": "Class 11 NCERT GOC — Identifying −M Functional Groups"
+  },
+  {
+    "id": "goc-elec-012",
+    "phase": 1,
+    "module": "GOC: Electronic Effects",
+    "type": "mcq_order",
+    "difficulty": "medium",
+    "isTrap": false,
+    "prompt": "All three linear butenes hydrogenate to the exact same product (n-butane). Arrange them in decreasing order of MAGNITUDE of heat of hydrogenation |ΔH_hydrog|: (I) trans-but-2-ene, (III) cis-but-2-ene, (IV) but-1-ene.",
+    "svgId": "alkene_isomers_hoh",
+    "options": [
+      "I > III > IV",
+      "IV > III > I",
+      "III > IV > I",
+      "I > IV > III"
+    ],
+    "correctIndex": 1,
+    "hints": [
+      "Since all three end at the exact same floor (n-butane), the LEAST stable starting alkene sits highest in energy and drops the furthest (releasing the MOST heat |ΔH_hydrog|)!",
+      "Stability runs trans-but-2-ene (I, 6 α-H, no clash) > cis-but-2-ene (III, 6 α-H, cis clash) > but-1-ene (IV, 2 α-H); invert this for |ΔH_hydrog|."
+    ],
+    "solution": "IV > III > I (126.5 > 119.6 > 115.1 kJ/mol). Least stable but-1-ene sits highest on the enthalpy diagram and releases the greatest heat down to n-butane.",
+    "ncertTag": "GOC Application — Inverse Alkene Stability vs |ΔH_hydrog|"
+  },
+  {
+    "id": "goc-elec-013",
+    "phase": 1,
+    "module": "GOC: Electronic Effects",
+    "type": "mcq_concept",
+    "difficulty": "medium",
+    "isTrap": false,
+    "prompt": "In the acylium cation resonance hybrid [CH₃–C⁺=O:  ↔  CH₃–C≡O⁺:], which contributor is MORE stable and makes the dominant contribution?",
+    "svgId": "mc_carbocation_octet",
+    "options": [
+      "CH₃–C⁺=O:, because electropositive carbon handles +1 better than electronegative oxygen",
+      "CH₃–C≡O⁺:, because forming the third covalent bond gives EVERY atom (both C and O) a complete 8-electron octet",
+      "Both contribute equally because total charge is +1 in both",
+      "Neither exists because oxygen cannot form triple bonds"
+    ],
+    "correctIndex": 1,
+    "hints": [
+      "Rank the two highest rules of resonance stability: (1) More covalent π-bonds / complete 8-electron octets vs. (2) Charge placement by electronegativity.",
+      "In CH₃–C⁺=O:, carbon has an incomplete 6-electron sextet; in CH₃–C≡O⁺:, both C and O enjoy a complete 8-electron octet!"
+    ],
+    "solution": "CH₃–C≡O⁺: dominates strongly. Completing every atom's 8-electron octet via an extra covalent π-bond releases far more stabilization energy than keeping +1 off oxygen.",
+    "ncertTag": "GOC Application — Octet Rule Beats Electronegativity in Resonance"
+  },
+  {
+    "id": "goc-elec-014",
+    "phase": 1,
+    "module": "GOC: Electronic Effects",
+    "type": "mcq_order",
+    "difficulty": "medium",
+    "isTrap": false,
+    "prompt": "Compare the π/electronic charge density at three specific ring carbons: (P) the para carbon of Anisole (C₆H₅OCH₃), (B) any carbon of unsubstituted Benzene, and (M) the meta carbon of Anisole.",
+    "svgId": "cc_goc1_benzene_mpush_mpull",
+    "options": [
+      "P > M > B",
+      "P > B > M",
+      "B > P > M",
+      "M > P > B"
+    ],
+    "correctIndex": 1,
+    "hints": [
+      "Decompose –OCH₃ into its two electronic effects: strong +M lone-pair donation and moderate −I σ-withdrawal.",
+      "At para (P), +M >> −I enriches electron density above benzene (B). At meta (M), +M is strictly ZERO, so oxygen's unopposed −I pull depletes meta slightly BELOW plain benzene!"
+    ],
+    "solution": "P > B > M. Resonance (+M) hits only ortho and para (enriching P >> B), while at meta +M = 0 so oxygen's −I pull leaves M slightly electron-poorer than unsubstituted benzene.",
+    "ncertTag": "JEE Main Application — Ortho/Para +M vs Meta-Only −I"
+  },
+  {
+    "id": "goc-elec-015",
+    "phase": 1,
+    "module": "GOC: Electronic Effects",
+    "type": "mcq_concept",
+    "difficulty": "medium",
+    "isTrap": false,
+    "prompt": "Compare the stability of p-methylbenzyl carbocation (p-CH₃–C₆H₄–CH₂⁺) with p-tert-butylbenzyl carbocation (p-(CH₃)₃C–C₆H₄–CH₂⁺):",
+    "svgId": "cc_goc1_hierarchy_ladder",
+    "options": [
+      "p-tert-Butylbenzyl⁺ is more stable due to the stronger +I effect of –C(CH₃)₃",
+      "p-Methylbenzyl⁺ is more stable because –CH₃ provides 3 C–H hyperconjugative structures through the ring (Baker–Nathan effect), outranking –C(CH₃)₃'s 0 α-H (+I only)",
+      "Both have identical stability because para substituents do not affect benzylic cations",
+      "p-tert-Butylbenzyl⁺ is more stable because it has 9 α-hydrogens"
+    ],
+    "correctIndex": 1,
+    "hints": [
+      "Resonance places positive charge right on the C-4 para ring carbon; consult the GOC Priority Ladder (Hyperconjugation > Inductive).",
+      "Attached to C-4, –CH₃ has 3 Cα–H bonds capable of hyperconjugating into the ring, whereas –C(CH₃)₃ has ZERO Cα–H bonds!"
+    ],
+    "solution": "p-Methylbenzyl⁺ > p-tert-butylbenzyl⁺ (Baker–Nathan order). Hyperconjugation from 3 para C–H bonds in –CH₃ outranks pure +I inductive release from –C(CH₃)₃ (0 Cα–H).",
+    "ncertTag": "GOC Application — Baker–Nathan Hyperconjugation vs +I"
+  },
+  {
+    "id": "goc-elec-016",
+    "phase": 1,
+    "module": "GOC: Electronic Effects",
+    "type": "mcq_order",
+    "difficulty": "medium",
+    "isTrap": true,
+    "prompt": "Arrange the gas-phase dipole moments (μ) of the methyl halides in decreasing order: (I) CH₃F, (II) CH₃Cl, (III) CH₃Br, (IV) CH₃I.",
+    "svgId": "q_goc1_methyl_halides_dipole",
+    "options": [
+      "I > II > III > IV",
+      "II > I > III > IV (CH₃Cl > CH₃F > CH₃Br > CH₃I)",
+      "IV > III > II > I",
+      "II > III > I > IV"
+    ],
+    "correctIndex": 1,
+    "hints": [
+      "Remember NCERT's dipole equation μ = q × d (charge magnitude TIMES bond distance), not electronegativity alone!",
+      "C–F is so short (139 pm vs 178 pm in C–Cl) that the product q × d peaks at CH₃Cl (1.86 D > 1.85 D for CH₃F > 1.83 D for CH₃Br > 1.64 D for CH₃I)."
+    ],
+    "solution": "II > I > III > IV (CH₃Cl > CH₃F > CH₃Br > CH₃I). Longer C–Cl bond distance d more than compensates for slightly lower charge q compared to ultra-short C–F.",
+    "ncertTag": "Class 12 NCERT Ch. 6 Table 6.2 — Methyl Halide Dipole Anomaly"
+  },
+  {
+    "id": "goc-elec-017",
+    "phase": 1,
+    "module": "GOC: Electronic Effects",
+    "type": "mcq_order",
+    "difficulty": "trap",
+    "isTrap": true,
+    "prompt": "Arrange the four halobenzenes and unsubstituted benzene in decreasing order of rate toward Electrophilic Aromatic Substitution (e.g., nitration):",
+    "svgId": "q_goc1_halobenzenes_cf3",
+    "options": [
+      "Benzene > C₆H₅I > C₆H₅Br > C₆H₅Cl > C₆H₅F",
+      "C₆H₅F > Benzene > C₆H₅Cl > C₆H₅Br > C₆H₅I",
+      "Benzene > C₆H₅F > C₆H₅Cl > C₆H₅Br > C₆H₅I",
+      "C₆H₅I > Benzene > C₆H₅F > C₆H₅Cl > C₆H₅Br"
+    ],
+    "correctIndex": 2,
+    "hints": [
+      "All halogens have −I > +M (so ALL four react slower than plain Benzene), BUT do not rank them solely by −I electronegativity!",
+      "Rate of EAS depends on stabilizing the ortho/para cationic σ-complex: Fluorine's 2p orbital matches Carbon's 2p size perfectly (strongest 2p→2p +M back-donation), making Ph–F FASTEST among the four halobenzenes!"
+    ],
+    "solution": "Benzene > C₆H₅F > C₆H₅Cl > C₆H₅Br > C₆H₅I. All halogens deactivate relative to benzene, but matched 2p(F)–2p(C) +M overlap stabilizes the Wheland intermediate far better than 3p/4p/5p halogens.",
+    "ncertTag": "Classic JEE Main Trap — Fluorobenzene Leads Halobenzene EAS Rate"
+  },
+  {
+    "id": "goc-elec-018",
+    "phase": 1,
+    "module": "GOC: Electronic Effects",
+    "type": "mcq_concept",
+    "difficulty": "trap",
+    "isTrap": true,
+    "prompt": "Compare 2,6-di-tert-butyl-4-nitroaniline style steric crowding on (I) planar –NO₂ flanked by two ortho-tert-butyl groups vs. (II) –C≡N flanked by two ortho-tert-butyl groups:",
+    "svgId": "q_goc1_sir_cyanide_vs_nitro",
+    "options": [
+      "Both (I) –NO₂ and (II) –C≡N twist out of plane and lose −M resonance via SIR",
+      "In (I), planar –NO₂ twists ~90° out of plane (SIR shuts −M off), whereas in (II), linear –C≡N has cylindrical π-symmetry and retains 100% of its −M effect",
+      "Only (II) –C≡N suffers SIR because triple bonds are sterically wider",
+      "Neither suffers SIR because tert-butyl groups are too small"
+    ],
+    "correctIndex": 1,
+    "hints": [
+      "Picture rotating a flat V-shaped paddle (–NO₂) versus spinning a thin straight pencil (–C≡N) between two bulky ortho bumpers!",
+      "–C≡N is linear (180°) with two perpendicular π-bonds forming a cylindrical electron tube—no ortho collision occurs and π-overlap works at every angle!"
+    ],
+    "solution": "Planar V-shaped –NO₂ suffers severe Steric Inhibition of Resonance (twisting ⊥ and losing −M), whereas rod-like linear –C≡N (and –C≡CH) has cylindrical symmetry and is completely immune to SIR.",
+    "ncertTag": "JEE Main / Adv Trap — Cylindrical Symmetry Immunity to SIR"
+  },
+  {
+    "id": "goc-elec-019",
+    "phase": 1,
+    "module": "GOC: Electronic Effects",
+    "type": "mcq_concept",
+    "difficulty": "trap",
+    "isTrap": true,
+    "prompt": "How many hyperconjugable α-hydrogens are present in 3,3-dimethylbut-1-ene, (CH₃)₃C–CH=CH₂ (Molecule III)?",
+    "svgId": "q_goc1_alpha_h_cyclo",
+    "options": [
+      "9 α-hydrogens",
+      "10 α-hydrogens",
+      "0 α-hydrogens",
+      "3 α-hydrogens"
+    ],
+    "correctIndex": 2,
+    "hints": [
+      "Do NOT count the three –CH₃ groups blindly! Walk strictly ONE single bond left from –CH=CH₂ to find the α-carbon (Cα).",
+      "Cα is the central quaternary carbon of –C(CH₃)₃: it holds three methyl carbons and ZERO directly attached hydrogens! (The 9 methyl H are β-hydrogens, and =CH–CH₂ are vinylic)."
+    ],
+    "solution": "0 α-hydrogens! The sole sp³ α-carbon adjacent to C=C is quaternary C-3, which carries three –CH₃ groups and zero Cα–H bonds (β-hydrogens and vinylic hydrogens cannot hyperconjugate).",
+    "ncertTag": "#1 JEE Main α-H Trap — 3,3-Dimethylbut-1-ene Has Zero α-H"
+  },
+  {
+    "id": "goc-elec-020",
+    "phase": 1,
+    "module": "GOC: Electronic Effects",
+    "type": "mcq_concept",
+    "difficulty": "trap",
+    "isTrap": true,
+    "prompt": "(Trifluoromethyl)benzene, C₆H₅–CF₃ (Molecule IV), contains zero multiple bonds on its substituent, yet strongly deactivates the ring and directs electrophiles to META. Why?",
+    "svgId": "q_goc1_halobenzenes_cf3",
+    "options": [
+      "Carbon in –CF₃ expands its octet into 3d orbitals",
+      "Powerful −I pull of three F atoms + reverse hyperconjugation (π → σ* C–F / F⁻ no-bond resonance) places δ+ specifically at ortho and para carbons, leaving meta least destabilized",
+      "Fluorine donates lone pairs to the meta carbon by +M",
+      "–CF₃ converts into –COOH during nitration"
+    ],
+    "correctIndex": 1,
+    "hints": [
+      "Notice –CF₃ has no lone pair on the attached carbon (+M = 0) and three fiercely electronegative F atoms!",
+      "Intense −I pull plus reverse hyperconjugation (ring π-electrons donating into antibonding C–F σ* orbitals) destabilizes ortho and para cationic σ-complexes worst, steering attack to meta."
+    ],
+    "solution": "–CF₃ (like –CCl₃ and –N⁺R₃) lacks a lone pair on the ipso-attached atom and exerts fierce −I withdrawal plus C–F reverse hyperconjugation, severely destabilizing ortho/para cations and directing meta.",
+    "ncertTag": "JEE Main Trap — Reverse Hyperconjugation & Meta-Directing –CF₃"
   },
 
   // =========================================================================

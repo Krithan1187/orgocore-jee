@@ -1,4 +1,4 @@
-const CACHE_NAME = 'orgocore-jee-cache-v2';
+const CACHE_NAME = 'orgocore-jee-cache-v4';
 
 const PRECACHE_ASSETS = [
   './',
@@ -8,6 +8,9 @@ const PRECACHE_ASSETS = [
   './css/styles.css',
   './data/modules.js',
   './data/svgs.js',
+  './data/glossary.js',
+  './data/lessons.js',
+  './data/faded.js',
   './data/microcards.js',
   './data/curriculum.js',
   './js/storage.js',

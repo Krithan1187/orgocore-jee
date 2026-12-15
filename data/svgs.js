@@ -1278,5 +1278,381 @@ export const CHEMICAL_SVGS = {
     ${txt(283, 58, '50% NaOH', 11, ARR, 'middle', 700)}
     ${txt(438, 78, 'Products (A) + (B) ?', 13, NEG, 'middle', 700)}
     ${txt(280, 126, 'Aldehydes lacking α-hydrogens undergo base-induced disproportionation (hydride transfer)', 10.5, MUTED, 'middle', 600)}
+  `),
+
+  // =========================================================================
+  // 10. GOC 0: CONTRASTING-CASE LESSON & PRACTICE SVGS
+  // =========================================================================
+  cc_goc0_skeletal_h: svgWrap(580, 170, `
+    <rect x="16" y="16" width="260" height="138" rx="8" stroke="${NEG}" stroke-width="1.2"/>
+    ${txt(146, 36, 'Case A: Propane Bend (2 C–C Lines)', 10.5, NEG, 'middle', 700)}
+    <polyline points="82,108 146,68 210,108" stroke="${BOND}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="146" cy="68" r="5" fill="${NEG}"/>
+    <line x1="146" y1="68" x2="128" y2="44" stroke="${NEG}" stroke-width="1.7" stroke-dasharray="3 2"/>
+    <line x1="146" y1="68" x2="164" y2="44" stroke="${NEG}" stroke-width="1.7" stroke-dasharray="3 2"/>
+    ${txt(122, 42, 'H', 10.5, NEG, 'end', 700)}
+    ${txt(170, 42, 'H', 10.5, NEG, 'start', 700)}
+    ${txt(146, 138, '4 − 2 visible bonds = 2 Implicit H', 10.2, TXT, 'middle', 600)}
+
+    <rect x="304" y="16" width="260" height="138" rx="8" stroke="${ARR}" stroke-width="1.2"/>
+    ${txt(434, 36, 'Case B: +1 Methyl Branch (3 Lines)', 10.5, ARR, 'middle', 700)}
+    <polyline points="370,112 434,76 498,112" stroke="${BOND}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="434" y1="76" x2="434" y2="45" stroke="${ARR}" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="434" cy="76" r="5" fill="${ARR}"/>
+    <line x1="434" y1="76" x2="462" y2="62" stroke="${NEG}" stroke-width="1.7" stroke-dasharray="3 2"/>
+    ${txt(472, 63, '1 H', 10.5, NEG, 'start', 700)}
+    ${txt(434, 138, '4 − 3 visible bonds = ONLY 1 Implicit H', 10.2, TXT, 'middle', 600)}
+  `),
+
+  cc_goc0_hybridization: svgWrap(580, 170, `
+    <rect x="16" y="16" width="260" height="138" rx="8" stroke="${MUTED}" stroke-width="1.1"/>
+    ${txt(146, 36, 'Case A: Ethane C(sp³) · Zero π Bonds', 10.4, NEG, 'middle', 700)}
+    ${txt(146, 74, 'H₃C — CH₃', 15, TXT, 'middle', 700)}
+    ${badge(146, 104, '4 σ domains · 25% s · 109.5°', NEG)}
+    ${txt(146, 138, '3D Tetrahedral (non-planar)', 10.2, MUTED, 'middle', 600)}
+
+    <rect x="304" y="16" width="260" height="138" rx="8" stroke="${MUTED}" stroke-width="1.1"/>
+    ${txt(434, 36, 'Case B: Ethene C(sp²) vs Ethyne C(sp)', 10.4, ARR, 'middle', 700)}
+    ${txt(434, 68, 'H₂C=CH₂ (1 π → sp², 120° flat)', 11.5, NEG, 'middle', 700)}
+    ${txt(434, 98, 'HC≡CH (2 π → sp, 180° linear)', 11.5, ARR, 'middle', 700)}
+    ${txt(434, 136, 'Each π-bond uses 1 unhybridized p-orbital', 10, TXT, 'middle', 600)}
+  `),
+
+  cc_goc0_sigma_pi: svgWrap(580, 170, `
+    <rect x="16" y="16" width="260" height="138" rx="8" stroke="${MUTED}" stroke-width="1.1"/>
+    ${txt(146, 36, 'Case A: Single Bond (1 σ Head-On)', 10.4, TXT, 'middle', 700)}
+    <line x1="95" y1="88" x2="197" y2="88" stroke="${BOND}" stroke-width="3.4" stroke-linecap="round"/>
+    <ellipse cx="146" cy="88" rx="32" ry="11" fill="${ORB}" stroke="${NEG}" stroke-width="1.3"/>
+    ${txt(82, 92, 'C', 13, TXT, 'middle', 700)}
+    ${txt(210, 92, 'C', 13, TXT, 'middle', 700)}
+    ${txt(146, 136, 'Buried between nuclei · Rotates freely', 10.1, MUTED, 'middle', 600)}
+
+    <rect x="304" y="16" width="260" height="138" rx="8" stroke="${NEG}" stroke-width="1.2"/>
+    ${txt(434, 36, 'Case B: Double Bond (1 σ + 1 π Cloud)', 10.4, NEG, 'middle', 700)}
+    <line x1="385" y1="88" x2="483" y2="88" stroke="${BOND}" stroke-width="2.6"/>
+    <ellipse cx="434" cy="64" rx="42" ry="11" fill="${ORB}" stroke="${ARR}" stroke-width="1.4"/>
+    <ellipse cx="434" cy="112" rx="42" ry="11" fill="${ORB}" stroke="${ARR}" stroke-width="1.4"/>
+    ${txt(372, 92, 'C', 13, TXT, 'middle', 700)}
+    ${txt(496, 92, 'C', 13, TXT, 'middle', 700)}
+    ${txt(434, 140, 'Exposed π-cloud attacks E⁺ · Rotation locked', 10, NEG, 'middle', 700)}
+  `),
+
+  cc_goc0_polarity_lp: svgWrap(580, 170, `
+    <rect x="16" y="16" width="260" height="138" rx="8" stroke="${POS}" stroke-width="1.2"/>
+    ${txt(146, 36, 'Case A: Chloromethane (EN: Cl > C)', 10.4, POS, 'middle', 700)}
+    ${txt(146, 78, 'H₃C  ———  :Cl:', 14, TXT, 'middle', 700)}
+    ${badge(102, 106, 'C is δ+ (Electrophile)', POS)}
+    ${badge(198, 106, 'Cl δ−', NEG)}
+    ${txt(146, 140, 'Cl pulls electrons → Carbon wants Nu⁻', 10.1, TXT, 'middle', 600)}
+
+    <rect x="304" y="16" width="260" height="138" rx="8" stroke="${NEG}" stroke-width="1.2"/>
+    ${txt(434, 36, 'Case B: Grignard CH₃MgBr (EN: C > Mg)', 10.4, NEG, 'middle', 700)}
+    ${txt(434, 78, 'H₃C  ———  MgBr', 14, TXT, 'middle', 700)}
+    ${badge(388, 106, 'C is δ− (Nucleophile!)', NEG)}
+    ${badge(492, 106, 'Mg δ+', POS)}
+    ${txt(434, 140, 'Polarity reverses! Carbon attacks δ+ targets', 10, NEG, 'middle', 700)}
+  `),
+
+  cc_goc0_reactive_species: svgWrap(580, 170, `
+    <rect x="16" y="16" width="260" height="138" rx="8" stroke="${POS}" stroke-width="1.2"/>
+    ${txt(146, 36, 'Case A: Carbocation CH₃⁺ (6 Valence e⁻)', 10.4, POS, 'middle', 700)}
+    ${txt(146, 74, '3 σ bonds + Empty 2p (0 Lone Pairs)', 11, TXT, 'middle', 700)}
+    ${badge(146, 104, 'sp² Planar · Electron-Starved Sink', POS)}
+    ${txt(146, 138, '(Radical •CH₃ = 7e⁻, 1 unpaired e⁻)', 10, MUTED, 'middle', 600)}
+
+    <rect x="304" y="16" width="260" height="138" rx="8" stroke="${NEG}" stroke-width="1.2"/>
+    ${txt(434, 36, 'Case B: Carbanion :CH₃⁻ (8 Valence e⁻)', 10.4, NEG, 'middle', 700)}
+    ${txt(434, 74, '3 σ bonds + 1 Lone Pair (Octet Full)', 11, TXT, 'middle', 700)}
+    ${badge(434, 104, 'sp³ Pyramidal · Electron-Rich Source', NEG)}
+    ${txt(434, 138, 'Stabilized by electron-pulling (−M / −I)', 10, TXT, 'middle', 600)}
+  `),
+
+  cc_goc0_conjugation: svgWrap(580, 170, `
+    <rect x="16" y="16" width="260" height="138" rx="8" stroke="${NEG}" stroke-width="1.2"/>
+    ${txt(146, 36, 'Case A: Buta-1,3-diene (π – σ – π)', 10.4, NEG, 'middle', 700)}
+    ${txt(146, 78, 'H₂C = CH — CH = CH₂', 13.5, NEG, 'middle', 700)}
+    ${badge(146, 108, 'Every C has a parallel p-orbital (✓)', NEG)}
+    ${txt(146, 138, 'CONJUGATED · Electrons delocalize across C1–C4', 9.9, TXT, 'middle', 600)}
+
+    <rect x="304" y="16" width="260" height="138" rx="8" stroke="${POS}" stroke-width="1.2"/>
+    ${txt(434, 36, 'Case B: Penta-1,4-diene (π – σ – σ – π)', 10.4, POS, 'middle', 700)}
+    ${txt(434, 78, 'H₂C = CH – CH₂ – CH = CH₂', 13, TXT, 'middle', 700)}
+    ${badge(434, 108, 'Central sp³ –CH₂– lacks p-orbital (✗)', POS)}
+    ${txt(434, 138, 'ISOLATED · Insulating sp³ wall blocks flow', 10, POS, 'middle', 600)}
+  `),
+
+  cc_goc0_positions: svgWrap(580, 170, `
+    <rect x="16" y="16" width="260" height="138" rx="8" stroke="${MUTED}" stroke-width="1.1"/>
+    ${txt(146, 35, 'Case A: Benzene & Benzylic Addresses', 10.4, NEG, 'middle', 700)}
+    ${benzeneSvg(130, 96, 25, true)}
+    ${subBond(130, 96, 25, 0, 13).line}
+    ${txt(130, 48, 'CH₂–X (Benzylic)', 10.4, ARR, 'middle', 700)}
+    ${txt(172, 78, 'ortho (2,6)', 10, NEG, 'start', 700)}
+    ${txt(172, 114, 'meta (3,5)', 10, MUTED, 'start', 600)}
+    ${txt(130, 140, 'para (4)', 10, NEG, 'middle', 700)}
+
+    <rect x="304" y="16" width="260" height="138" rx="8" stroke="${MUTED}" stroke-width="1.1"/>
+    ${txt(434, 35, 'Case B: Vinylic (ON C=C) vs Allylic (NEXT)', 10.3, ARR, 'middle', 700)}
+    ${txt(434, 80, 'H₂C = CH — CH₂–Br', 14, TXT, 'middle', 700)}
+    ${badge(376, 110, 'Vinylic sp² C', POS)}
+    ${badge(486, 110, 'Allylic sp³ Cα', NEG)}
+    ${txt(434, 140, 'Allylic ionizes fast (resonance); Vinylic is stuck!', 9.9, TXT, 'middle', 600)}
+  `),
+
+  cc_goc0_curved_arrows: svgWrap(580, 170, `
+    <rect x="16" y="16" width="260" height="138" rx="8" stroke="${NEG}" stroke-width="1.2"/>
+    ${txt(146, 36, 'Case A: Correct Arrow (e⁻ Rich → Poor)', 10.4, NEG, 'middle', 700)}
+    ${txt(146, 86, 'H₃N:     H — Cl', 14, TXT, 'middle', 700)}
+    <path d="M 118 72 C 130 52, 148 52, 158 70" stroke="${NEG}" stroke-width="2" marker-end="url(#arr-neg)"/>
+    <path d="M 180 74 C 190 58, 204 58, 212 72" stroke="${ARR}" stroke-width="1.9" marker-end="url(#arr-flow)"/>
+    ${txt(146, 134, 'Tail at lone pair → Head at δ+ H (✓)', 10.2, NEG, 'middle', 700)}
+
+    <rect x="304" y="16" width="260" height="138" rx="8" stroke="${POS}" stroke-width="1.2"/>
+    ${txt(434, 36, 'Case B: Backwards Arrow Trap (✗)', 10.4, POS, 'middle', 700)}
+    ${txt(434, 86, 'H₃N:     H⁺', 14, TXT, 'middle', 700)}
+    <path d="M 468 70 C 452 50, 424 50, 408 70" stroke="${POS}" stroke-width="2" marker-end="url(#arr-pos)"/>
+    ${txt(434, 120, 'ILLEGAL: H⁺ has ZERO electrons to push!', 10.2, POS, 'middle', 700)}
+    ${txt(434, 140, 'Arrows track electrons, NEVER positive nuclei', 9.9, MUTED, 'middle', 600)}
+  `),
+
+  q_goc0_skeletal_alkyne: svgWrap(540, 150, `
+    ${txt(270, 24, 'Inspect Hybridization, Implicit Hydrogens, and σ / π Bonds', 11.2, MUTED, 'middle', 600)}
+    <polyline points="100,98 155,66 210,98 265,66 335,66" stroke="${BOND}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="104" y1="105" x2="155" y2="75" stroke="${BOND}" stroke-width="2.2"/>
+    <line x1="210" y1="98" x2="210" y2="132" stroke="${BOND}" stroke-width="2.3"/>
+    <line x1="270" y1="59" x2="331" y2="59" stroke="${BOND}" stroke-width="2.1"/>
+    <line x1="270" y1="73" x2="331" y2="73" stroke="${BOND}" stroke-width="2.1"/>
+    ${txt(362, 70, 'N  (or CH)', 12, TXT, 'start', 700)}
+  `),
+
+  q_goc0_tcne_amide: svgWrap(580, 155, `
+    ${txt(95, 76, 'CH₃–C(=O)–NH₂', 13, TXT, 'middle', 700)}
+    ${txt(95, 118, '(I) Acetamide', 10.6, MUTED, 'middle', 600)}
+
+    ${txt(275, 76, 'H₂C = C = CH₂', 13.5, TXT, 'middle', 700)}
+    ${txt(275, 118, '(II) Allene', 10.6, MUTED, 'middle', 600)}
+
+    ${txt(465, 76, '(N≡C)₂C = C(C≡N)₂', 12.8, TXT, 'middle', 700)}
+    ${txt(465, 118, '(III) Tetracyanoethylene', 10.6, MUTED, 'middle', 600)}
+  `),
+
+  q_goc0_intermediates: svgWrap(560, 145, `
+    ${txt(100, 76, 'CH₃⁺', 15, TXT, 'middle', 700)}
+    ${txt(100, 114, '(I) Methyl cation', 10.8, MUTED, 'middle', 600)}
+
+    ${txt(280, 76, ':CH₃⁻', 15, TXT, 'middle', 700)}
+    ${txt(280, 114, '(II) Methyl anion', 10.8, MUTED, 'middle', 600)}
+
+    ${txt(460, 76, '•CH₃  /  (CH₃)₂CH⁺', 13.5, TXT, 'middle', 700)}
+    ${txt(460, 114, '(III) Radical / 2° Cation', 10.8, MUTED, 'middle', 600)}
+  `),
+
+  q_goc0_conjugation_pairs: svgWrap(580, 150, `
+    ${txt(145, 58, '(I) H₂C=CH–CH=CH₂', 12.2, TXT, 'middle', 700)}
+    ${txt(435, 58, '(II) H₂C=CH–CH₂–CH=CH₂', 12.2, TXT, 'middle', 700)}
+    ${txt(145, 112, '(III) H₂C=CH–OCH₃', 12.2, TXT, 'middle', 700)}
+    ${txt(435, 112, '(IV) H₂C=CH–CH₂–CH₂⁺', 12.2, TXT, 'middle', 700)}
+  `),
+
+  q_goc0_positions_map: svgWrap(560, 160, `
+    ${benzeneSvg(215, 86, 28, true)}
+    <!-- Top: CH2-OH (benzylic) -->
+    ${subBond(215, 86, 28, 0, 15).line}
+    ${txt(215, 34, 'CH₂–Br (site a)', 11, TXT, 'middle', 700)}
+    <!-- Bottom: CH2-CH=CH2 -->
+    ${subBond(215, 86, 28, 3, 15).line}
+    ${txt(215, 146, 'CH₂–CH=CH–Cl (sites b, c)', 11, TXT, 'middle', 700)}
+    <!-- Meta site -->
+    ${txt(272, 108, 'ring C-3 (site d)', 10.5, MUTED, 'start', 600)}
+  `),
+
+  q_goc0_arrow_options: svgWrap(560, 155, `
+    <rect x="20" y="22" width="248" height="112" rx="8" stroke="${MUTED}" stroke-width="1"/>
+    ${txt(144, 44, 'Move I: H₂C=CH₂ + H–Br', 11, TXT, 'middle', 700)}
+    ${txt(144, 82, 'π(C=C) ↷ H(δ+)  and  σ(H–Br) ↷ Br', 10.6, NEG, 'middle', 700)}
+    ${txt(144, 114, '(Octet preserved on all atoms)', 10, MUTED, 'middle', 600)}
+
+    <rect x="292" y="22" width="248" height="112" rx="8" stroke="${MUTED}" stroke-width="1"/>
+    ${txt(416, 44, 'Move II: H₂C=CH–N⁺(CH₃)₃', 11, TXT, 'middle', 700)}
+    ${txt(416, 82, 'π(C=C) ↷ C=N⁺(CH₃)₃ (5 bonds on N!)', 10.4, POS, 'middle', 700)}
+    ${txt(416, 114, '(Check Period-2 valence orbital count)', 10, MUTED, 'middle', 600)}
+  `),
+
+  // =========================================================================
+  // 11. GOC 1: CONTRASTING-CASE LESSON & GRADED PRACTICE SVGS
+  // =========================================================================
+  cc_goc1_inductive_decay: svgWrap(580, 170, `
+    <rect x="16" y="16" width="260" height="138" rx="8" stroke="${NEG}" stroke-width="1.2"/>
+    ${txt(146, 36, 'Case A: 2-Fluorobutanoic Acid (C-2 F)', 10.4, NEG, 'middle', 700)}
+    ${txt(146, 76, 'CH₃–CH₂–CHF–COO⁻', 13, TXT, 'middle', 700)}
+    ${badge(146, 106, 'F is 1 carbon from COO⁻ → Strong −I', NEG)}
+    ${txt(146, 138, 'pKₐ = 2.6 (160× stronger than C-4!)', 10.2, NEG, 'middle', 700)}
+
+    <rect x="304" y="16" width="260" height="138" rx="8" stroke="${MUTED}" stroke-width="1.1"/>
+    ${txt(434, 36, 'Case B: 4-Fluorobutanoic Acid (C-4 F)', 10.4, POS, 'middle', 700)}
+    ${txt(434, 76, 'FCH₂–CH₂–CH₂–COO⁻', 13, TXT, 'middle', 700)}
+    ${badge(434, 106, '3 σ-bonds away → −I almost zero', POS)}
+    ${txt(434, 138, 'pKₐ = 4.8 (Nearly plain butanoic acid)', 10.2, MUTED, 'middle', 600)}
+  `),
+
+  cc_goc1_resonance_octet: svgWrap(580, 170, `
+    <rect x="16" y="16" width="260" height="138" rx="8" stroke="${NEG}" stroke-width="1.2"/>
+    ${txt(146, 36, 'Case A: Valid Resonance (Empty 2p Sink)', 10.3, NEG, 'middle', 700)}
+    ${txt(146, 78, 'H₂C = CH — CH₂⁺  ↔  ⁺H₂C — CH = CH₂', 11.4, NEG, 'middle', 700)}
+    ${badge(146, 108, 'π moves into vacant 2p · Max 8e⁻ (✓)', NEG)}
+    ${txt(146, 138, 'Atoms stay still · Only π/lone-pairs shift', 10, TXT, 'middle', 600)}
+
+    <rect x="304" y="16" width="260" height="138" rx="8" stroke="${POS}" stroke-width="1.2"/>
+    ${txt(434, 36, 'Case B: Illegal Octet Violation (5 Bonds)', 10.3, POS, 'middle', 700)}
+    ${txt(434, 78, 'H₂C = CH — N⁺Me₃  ↛  ⁺H₂C–CH=N⁺Me₃', 11.2, POS, 'middle', 700)}
+    ${badge(434, 108, '−N⁺Me₃ has NO empty orbital (✗)', POS)}
+    ${txt(434, 138, 'Period-2 N cannot hold 10 electrons! (−I only)', 9.9, POS, 'middle', 700)}
+  `),
+
+  cc_goc1_benzene_mpush_mpull: svgWrap(580, 170, `
+    <rect x="16" y="16" width="260" height="138" rx="8" stroke="${NEG}" stroke-width="1.2"/>
+    ${txt(146, 35, 'Case A: +M Donor (:OCH₃) Pushes π In', 10.4, NEG, 'middle', 700)}
+    ${benzeneSvg(146, 94, 24, true)}
+    ${subBond(146, 94, 24, 0, 13).line}
+    ${txt(146, 48, ':OCH₃', 11, NEG, 'middle', 700)}
+    ${badge(98, 78, 'o: δ−', NEG)}
+    ${badge(194, 78, 'o: δ−', NEG)}
+    ${badge(146, 138, 'p: δ− (meta = 0 resonance!)', NEG)}
+
+    <rect x="304" y="16" width="260" height="138" rx="8" stroke="${POS}" stroke-width="1.2"/>
+    ${txt(434, 35, 'Case B: −M Puller (−NO₂) Drains π Out', 10.4, POS, 'middle', 700)}
+    ${benzeneSvg(434, 94, 24, true)}
+    ${subBond(434, 94, 24, 0, 13).line}
+    ${txt(434, 48, 'NO₂', 11, POS, 'middle', 700)}
+    ${badge(386, 78, 'o: δ+', POS)}
+    ${badge(482, 78, 'o: δ+', POS)}
+    ${badge(434, 138, 'p: δ+ (meta untouched by −M!)', POS)}
+  `),
+
+  cc_goc1_hyperconj_count: svgWrap(580, 170, `
+    <rect x="16" y="16" width="260" height="138" rx="8" stroke="${MUTED}" stroke-width="1.1"/>
+    ${txt(146, 36, 'Case A: Ethyl Cation CH₃–CH₂⁺', 10.5, ARR, 'middle', 700)}
+    ${txt(146, 76, '1 sp³ Cα  ×  3 H  =  3 α-H', 12.5, TXT, 'middle', 700)}
+    ${badge(146, 108, '4 Hyperconjugative Structures', ARR)}
+    ${txt(146, 138, 'Moderate σ(C–H) → empty 2p support', 10.1, MUTED, 'middle', 600)}
+
+    <rect x="304" y="16" width="260" height="138" rx="8" stroke="${NEG}" stroke-width="1.2"/>
+    ${txt(434, 36, 'Case B: tert-Butyl Cation (CH₃)₃C⁺', 10.5, NEG, 'middle', 700)}
+    ${txt(434, 76, '3 sp³ Cα  ×  3 H  =  9 α-H', 12.5, NEG, 'middle', 700)}
+    ${badge(434, 108, '10 Hyperconjugative Structures (✓)', NEG)}
+    ${txt(434, 138, '3× stronger σ-donation → Much more stable', 10.1, TXT, 'middle', 600)}
+  `),
+
+  cc_goc1_alkene_zero_alpha: svgWrap(580, 170, `
+    <rect x="16" y="16" width="260" height="138" rx="8" stroke="${NEG}" stroke-width="1.2"/>
+    ${txt(146, 36, 'Case A: Propene CH₃–CH=CH₂', 10.5, NEG, 'middle', 700)}
+    ${txt(146, 76, 'Cα is –CH₃ (sp³) → 3 α-Hydrogens', 11.5, TXT, 'middle', 700)}
+    ${badge(146, 108, 'Hyperconjugation Active (✓)', NEG)}
+    ${txt(146, 138, '(Remember: =CH and =CH₂ are vinylic = 0)', 9.9, MUTED, 'middle', 600)}
+
+    <rect x="304" y="16" width="260" height="138" rx="8" stroke="${POS}" stroke-width="1.2"/>
+    ${txt(434, 36, 'Case B: (CH₃)₃C–CH=CH₂ Trap!', 10.5, POS, 'middle', 700)}
+    ${txt(434, 76, 'Cα is –C(CH₃)₃ → Holds ZERO H!', 11.5, POS, 'middle', 700)}
+    ${badge(434, 108, '0 α-Hydrogens! (9 methyl H are β-H)', POS)}
+    ${txt(434, 138, '#1 JEE Trap: Only H directly on Cα count!', 10, TXT, 'middle', 700)}
+  `),
+
+  cc_goc1_hierarchy_ladder: svgWrap(580, 170, `
+    <rect x="16" y="16" width="260" height="138" rx="8" stroke="${NEG}" stroke-width="1.2"/>
+    ${txt(146, 36, 'Master GOC Priority Ladder', 10.6, NEG, 'middle', 700)}
+    ${txt(146, 62, '1. Aromaticity (4n+2 closed loop)', 10.5, NEG, 'middle', 700)}
+    ${txt(146, 84, '2. Resonance / ±M (esp. complete octet)', 10.5, TXT, 'middle', 700)}
+    ${txt(146, 106, '3. Hyperconjugation (sp³ α-H count)', 10.5, ARR, 'middle', 700)}
+    ${txt(146, 128, '4. Inductive (±I) & Sterics', 10.5, MUTED, 'middle', 600)}
+
+    <rect x="304" y="16" width="260" height="138" rx="8" stroke="${POS}" stroke-width="1.2"/>
+    ${txt(434, 36, 'Two Mandatory Override Exceptions', 10.6, POS, 'middle', 700)}
+    ${txt(434, 72, 'Exception 1: Halogens (−F,−Cl,−Br,−I)', 10.4, POS, 'middle', 700)}
+    ${txt(434, 90, '⇒ −I beats +M in reactivity!', 10.2, TXT, 'middle', 600)}
+    ${txt(434, 116, 'Exception 2: Ortho Bulk (SIR Twist)', 10.4, ARR, 'middle', 700)}
+    ${txt(434, 134, '⇒ Twists planar group ⊥ & turns ±M OFF', 10.1, TXT, 'middle', 600)}
+  `),
+
+  q_goc1_fluorobutanoic_series: svgWrap(580, 150, `
+    ${txt(145, 58, '(I) CH₃CH₂CHFCOOH', 12.2, TXT, 'middle', 700)}
+    ${txt(435, 58, '(II) CH₃CHFCH₂COOH', 12.2, TXT, 'middle', 700)}
+    ${txt(145, 112, '(III) FCH₂CH₂CH₂COOH', 12.2, TXT, 'middle', 700)}
+    ${txt(435, 112, '(IV) CH₃CH₂CH₂COOH', 12.2, TXT, 'middle', 700)}
+  `),
+
+  q_goc1_alpha_h_cyclo: svgWrap(580, 160, `
+    <!-- (I) 1-methylcyclohexene -->
+    ${benzeneSvg(95, 84, 26, false)}
+    <line x1="97" y1="64" x2="114" y2="74" stroke="${NEG}" stroke-width="2.2"/>
+    ${subBond(95, 84, 26, 0, 14).line}
+    ${txt(95, 36, 'CH₃', 11, TXT, 'middle', 700)}
+    ${txt(95, 142, '(I) 1-Methylcyclohexene', 10.4, MUTED, 'middle', 600)}
+
+    <!-- (II) Methylenecyclohexane -->
+    ${benzeneSvg(285, 90, 25, false)}
+    <line x1="282" y1="65" x2="282" y2="45" stroke="${NEG}" stroke-width="2.1"/>
+    <line x1="288" y1="65" x2="288" y2="45" stroke="${NEG}" stroke-width="2.1"/>
+    ${txt(285, 36, 'CH₂', 11, TXT, 'middle', 700)}
+    ${txt(285, 142, '(II) Methylenecyclohexane', 10.4, MUTED, 'middle', 600)}
+
+    <!-- (III) 3,3-dimethylbut-1-ene -->
+    ${txt(472, 84, '(CH₃)₃C–CH=CH₂', 12.8, TXT, 'middle', 700)}
+    ${txt(472, 142, '(III) 3,3-Dimethylbut-1-ene', 10.4, MUTED, 'middle', 600)}
+  `),
+
+  q_goc1_halobenzenes_cf3: svgWrap(580, 160, `
+    ${benzeneSvg(78, 86, 23, true)}
+    ${subBond(78, 86, 23, 0, 12).line}
+    ${txt(78, 44, 'F', 11.5, NEG, 'middle', 700)}
+    ${txt(78, 142, '(I) C₆H₅–F', 10.6, MUTED, 'middle', 600)}
+
+    ${benzeneSvg(216, 86, 23, true)}
+    ${subBond(216, 86, 23, 0, 12).line}
+    ${txt(216, 44, 'Cl', 11.5, TXT, 'middle', 700)}
+    ${txt(216, 142, '(II) C₆H₅–Cl', 10.6, MUTED, 'middle', 600)}
+
+    ${benzeneSvg(356, 86, 23, true)}
+    ${subBond(356, 86, 23, 0, 12).line}
+    ${txt(356, 44, 'OCH₃', 11, NEG, 'middle', 700)}
+    ${txt(356, 142, '(III) Anisole', 10.6, MUTED, 'middle', 600)}
+
+    ${benzeneSvg(498, 86, 23, true)}
+    ${subBond(498, 86, 23, 0, 12).line}
+    ${txt(498, 44, 'CF₃', 11, POS, 'middle', 700)}
+    ${txt(498, 142, '(IV) C₆H₅–CF₃', 10.6, MUTED, 'middle', 600)}
+  `),
+
+  q_goc1_sir_cyanide_vs_nitro: svgWrap(560, 165, `
+    ${benzeneSvg(145, 88, 25, true)}
+    ${subBond(145, 88, 25, 0, 13).line}
+    ${subBond(145, 88, 25, 1, 13).line}
+    ${subBond(145, 88, 25, 5, 13).line}
+    ${txt(145, 42, 'NO₂', 11, POS, 'middle', 700)}
+    ${txt(192, 68, 't-Bu', 10.5, ARR, 'start', 700)}
+    ${txt(98, 68, 't-Bu', 10.5, ARR, 'end', 700)}
+    ${txt(145, 145, '(I) Planar –NO₂ flanked by t-Bu', 10.4, MUTED, 'middle', 600)}
+
+    ${benzeneSvg(415, 88, 25, true)}
+    ${subBond(415, 88, 25, 0, 13).line}
+    ${subBond(415, 88, 25, 1, 13).line}
+    ${subBond(415, 88, 25, 5, 13).line}
+    ${txt(415, 42, 'C≡N', 11, NEG, 'middle', 700)}
+    ${txt(462, 68, 't-Bu', 10.5, ARR, 'start', 700)}
+    ${txt(368, 68, 't-Bu', 10.5, ARR, 'end', 700)}
+    ${txt(415, 145, '(II) Linear –C≡N flanked by t-Bu', 10.4, MUTED, 'middle', 600)}
+  `),
+
+  q_goc1_methyl_halides_dipole: svgWrap(560, 145, `
+    ${txt(85, 76, 'CH₃–F', 14, TXT, 'middle', 700)}
+    ${txt(85, 114, '(I) d = 139 pm', 10.5, MUTED, 'middle', 600)}
+
+    ${txt(215, 76, 'CH₃–Cl', 14, TXT, 'middle', 700)}
+    ${txt(215, 114, '(II) d = 178 pm', 10.5, MUTED, 'middle', 600)}
+
+    ${txt(345, 76, 'CH₃–Br', 14, TXT, 'middle', 700)}
+    ${txt(345, 114, '(III) d = 193 pm', 10.5, MUTED, 'middle', 600)}
+
+    ${txt(475, 76, 'CH₃–I', 14, TXT, 'middle', 700)}
+    ${txt(475, 114, '(IV) d = 214 pm', 10.5, MUTED, 'middle', 600)}
   `)
 };

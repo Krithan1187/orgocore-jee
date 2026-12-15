@@ -101,10 +101,10 @@
             <p class="eyebrow" id="phase-eyebrow">PHASE 1 · HIGH-ROI SESSION 1 CORE</p>
             <h2 class="section-title" id="phase-heading">Foundation Sprint Dependency Tree</h2>
           </div>
-          <div class="spine-status" id="goc-spine-pill">GOC Gates: 0 / 4</div>
+          <div class="spine-status" id="goc-spine-pill">GOC Gates: 0 / 5</div>
         </div>
         <p class="phase-desc" id="phase-description">
-          Master electron flow before memorizing reactions. Score ≥80% (4/5) on each GOC 5-question check to unlock the next dependency gate.
+          4-Stage Zero-to-JEE Loop: Tap-to-Decode Glossary → Contrasting-Case Lessons → Faded Worked Examples (L1–L3) → 5-Q Mastery Check (≥80% unlocks next GOC gate).
         </p>
         <div class="quick-strip" id="quick-launch-strip">
           <button type="button" class="btn btn-secondary btn-sm" id="btn-quick-review">
@@ -121,47 +121,163 @@
       </div>
     </section>
 
-    <!-- VIEW 2: FIRST-PRINCIPLES ELECTRON-FLOW MICRO-CARDS -->
+    <!-- VIEW 2: STAGE B — VISUAL CONTRASTING-CASE LESSONS -->
     <section id="view-microcards" class="view-panel is-hidden" aria-labelledby="mc-module-title">
       <div class="subview-bar">
         <button type="button" class="btn btn-ghost btn-sm" id="btn-mc-back">
           ← Dependency Tree
         </button>
-        <span class="subview-counter" id="mc-counter">Card 1 / 3</span>
+        <span class="subview-counter" id="mc-counter">Lesson 1 / 8</span>
       </div>
 
-      <div class="mc-header">
-        <p class="eyebrow" id="mc-phase-label">ELECTRON-FLOW FIRST MICRO-CARD</p>
-        <h2 class="section-title" id="mc-module-title">Module Title</h2>
+      <div class="mc-header-row">
+        <div class="mc-header">
+          <p class="eyebrow" id="mc-phase-label">STAGE 1 · CONTRASTING-CASE LESSON</p>
+          <h2 class="section-title" id="mc-module-title">Module Title</h2>
+        </div>
+
+        <div class="lesson-mode-switch" id="lesson-mode-switch" role="tablist" aria-label="Lesson Depth Mode">
+          <button
+            type="button"
+            role="tab"
+            id="btn-mode-beginner"
+            class="lesson-mode-btn is-active"
+            aria-selected="true"
+            data-lesson-mode="beginner"
+          >
+            Beginner (From 0%)
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="btn-mode-revision"
+            class="lesson-mode-btn"
+            aria-selected="false"
+            data-lesson-mode="revision"
+          >
+            Fast Revision (JEE Trap Summary)
+          </button>
+        </div>
       </div>
 
       <article class="microcard-frame" id="mc-card-container">
+        <div class="contrast-case-pill" id="lesson-contrast-label">Case A vs. Case B</div>
         <h3 class="mc-card-title" id="mc-card-title">Concept Title</h3>
+
+        <div class="svg-stage mc-svg-stage" id="mc-svg-stage" aria-label="Side-by-side contrasting molecular diagram"></div>
+        <div class="svg-legend" aria-hidden="true">
+          <span class="legend-item"><i class="dot dot-neg"></i> δ− / e⁻ rich</span>
+          <span class="legend-item"><i class="dot dot-pos"></i> δ+ / e⁻ poor</span>
+          <span class="legend-item"><i class="dot dot-arrow"></i> Electron shift</span>
+          <span class="legend-item"><span class="legend-dotted">term</span> Tap dotted words to decode</span>
+        </div>
+
+        <div class="mc-intuition-block" id="lesson-beginner-block">
+          <span class="mc-block-label">Plain-English Intuition (Zero Unexplained Jargon)</span>
+          <p class="mc-intuition-text" id="lesson-beginner-text"></p>
+        </div>
+
+        <div class="mc-revision-block is-hidden" id="lesson-revision-block">
+          <span class="mc-block-label is-amber-label">Fast Revision · JEE Main Priority &amp; Trap Summary</span>
+          <p class="mc-revision-text" id="lesson-revision-text"></p>
+        </div>
 
         <div class="mc-rule-block">
           <span class="mc-block-label">First-Principles Physical Rule</span>
           <p class="mc-core-rule" id="mc-core-rule"></p>
         </div>
 
-        <div class="svg-stage mc-svg-stage" id="mc-svg-stage" aria-label="Electron-flow molecular diagram"></div>
-        <div class="svg-legend" aria-hidden="true">
-          <span class="legend-item"><i class="dot dot-neg"></i> δ− / e⁻ rich</span>
-          <span class="legend-item"><i class="dot dot-pos"></i> δ+ / electrophilic</span>
-          <span class="legend-item"><i class="dot dot-arrow"></i> Curved arrow / key shift</span>
-        </div>
-
         <div class="mc-trap-block">
           <span class="mc-block-label is-trap-label">Top JEE Main Exam Traps &amp; Exceptions</span>
           <ul class="mc-trap-list" id="mc-trap-list"></ul>
+        </div>
+
+        <!-- 1-Tap Self-Explanation Micro-Check (Required in Beginner Mode before Next Lesson) -->
+        <div class="selfcheck-box" id="lesson-selfcheck-box">
+          <div class="selfcheck-header">
+            <span class="selfcheck-badge" id="lesson-sc-status">1-TAP SELF-EXPLANATION CHECK · UNLOCKS NEXT LESSON</span>
+          </div>
+          <p class="selfcheck-question" id="lesson-sc-question"></p>
+          <div class="selfcheck-options" id="lesson-sc-options" role="group" aria-label="Self-explanation choices"></div>
+          <div class="selfcheck-feedback is-hidden" id="lesson-sc-feedback"></div>
         </div>
       </article>
 
       <div class="mc-footer-actions">
         <div class="mc-nav-pair">
-          <button type="button" class="btn btn-secondary" id="btn-mc-prev">← Prev Card</button>
-          <button type="button" class="btn btn-secondary" id="btn-mc-next">Next Card →</button>
+          <button type="button" class="btn btn-secondary" id="btn-mc-prev">← Prev Lesson</button>
+          <button type="button" class="btn btn-secondary" id="btn-mc-next">Next Lesson →</button>
         </div>
-        <button type="button" class="btn btn-primary" id="btn-mc-start-mastery">
+        <div class="mc-stage-actions">
+          <button type="button" class="btn btn-primary" id="btn-lesson-to-faded">
+            Stage 2: Guided Practice (L1–L3) →
+          </button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-mc-start-mastery">
+            5-Q Mastery Check →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2B: STAGE C — BACKWARD-FADED WORKED EXAMPLES & ERROR ANALYSIS -->
+    <section id="view-faded" class="view-panel is-hidden" aria-labelledby="faded-module-title">
+      <div class="subview-bar">
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-faded-back">
+          ← Dependency Tree
+        </button>
+        <span class="subview-counter" id="faded-counter">Guided 1 / 6</span>
+      </div>
+
+      <div class="mc-header">
+        <p class="eyebrow" id="faded-phase-label">STAGE 2 · GUIDED PRACTICE (I DO → WE DO → SPOT THE FLAW)</p>
+        <h2 class="section-title" id="faded-module-title">Module Guided Practice</h2>
+      </div>
+
+      <div class="hierarchy-banner" id="faded-hierarchy-banner">
+        <span class="hierarchy-tag">GOC HIERARCHY CHECKLIST</span>
+        <span class="hierarchy-flow">
+          <strong>1.</strong> Source/Sink &amp; Orbitals →
+          <strong>2.</strong> Aromaticity &gt; Resonance &gt; Hyperconjugation &gt; Inductive &gt; Sterics →
+          <strong>3.</strong> Charge Stability
+        </span>
+      </div>
+
+      <div class="faded-level-strip" id="faded-level-strip" aria-label="Faded Example Level Progression">
+        <span class="faded-level-pill" id="faded-pill-l1">L1 · Full Worked</span>
+        <span class="faded-level-pill" id="faded-pill-l2">L2 · Complete Step 3</span>
+        <span class="faded-level-pill" id="faded-pill-l3">L3 · Spot the Flaw</span>
+      </div>
+
+      <article class="microcard-frame faded-frame" id="faded-card-container">
+        <div class="faded-card-meta">
+          <span class="faded-level-badge" id="faded-level-badge">LEVEL 1 · FULL WORKED EXAMPLE</span>
+          <span class="faded-skill-chip" id="faded-skill-title">Core Skill</span>
+        </div>
+
+        <p class="faded-problem" id="faded-problem"></p>
+
+        <div class="svg-stage q-svg-stage" id="faded-svg-stage" aria-label="Guided example chemical diagram"></div>
+
+        <div class="faded-steps-list" id="faded-steps-list">
+          <!-- 3 reasoning steps rendered dynamically -->
+        </div>
+
+        <div class="selfcheck-box faded-check-box" id="faded-check-box">
+          <div class="selfcheck-header">
+            <span class="selfcheck-badge" id="faded-check-tag">ACTIVE REASONING STEP</span>
+          </div>
+          <p class="selfcheck-question" id="faded-check-prompt"></p>
+          <div class="selfcheck-options" id="faded-check-options" role="group" aria-label="Guided reasoning choices"></div>
+          <div class="selfcheck-feedback is-hidden" id="faded-feedback"></div>
+        </div>
+      </article>
+
+      <div class="mc-footer-actions">
+        <div class="mc-nav-pair">
+          <button type="button" class="btn btn-secondary" id="btn-faded-prev">← Prev Level</button>
+          <button type="button" class="btn btn-secondary" id="btn-faded-next">Next Level →</button>
+        </div>
+        <button type="button" class="btn btn-primary" id="btn-faded-start-mastery">
           Launch 5-Q Mastery Check →
         </button>
       </div>
@@ -453,6 +569,30 @@
           </button>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- STAGE A: INLINE TAP-TO-DECODE GLOSSARY POPOVER -->
+  <div
+    id="glossary-popover"
+    class="glossary-popover is-hidden"
+    role="dialog"
+    aria-modal="false"
+    aria-labelledby="gloss-title"
+  >
+    <div class="glossary-pop-header">
+      <div>
+        <span class="glossary-cat-pill" id="gloss-category">BONDING &amp; ORBITALS</span>
+        <h3 class="glossary-pop-title" id="gloss-title">Term</h3>
+      </div>
+      <button type="button" class="glossary-close-btn" id="btn-close-glossary" aria-label="Close Glossary Definition">
+        ✕
+      </button>
+    </div>
+    <p class="glossary-pop-def" id="gloss-definition"></p>
+    <div class="glossary-pop-example">
+      <span class="glossary-ex-label">Concrete Example</span>
+      <p id="gloss-example"></p>
     </div>
   </div>
 
