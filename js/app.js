@@ -43,6 +43,7 @@ const dom = {
   navReview: document.getElementById('btn-daily-review'),
   navDiscriminator: document.getElementById('btn-discriminator'),
   navVault: document.getElementById('btn-trap-vault'),
+  navLab: document.getElementById('btn-electron-lab'),
   badgeDueCount: document.getElementById('badge-due-count'),
   badgeVaultCount: document.getElementById('badge-vault-count'),
 
@@ -52,6 +53,7 @@ const dom = {
   viewSprint: document.getElementById('view-sprint'),
   viewComplete: document.getElementById('view-complete'),
   viewVault: document.getElementById('view-vault'),
+  viewLab: document.getElementById('view-lab'),
 
   // Tree view
   phaseEyebrow: document.getElementById('phase-eyebrow'),
@@ -475,6 +477,7 @@ function switchView(viewName) {
   dom.viewSprint.classList.toggle('is-hidden', viewName !== 'sprint');
   dom.viewComplete.classList.toggle('is-hidden', viewName !== 'complete');
   dom.viewVault.classList.toggle('is-hidden', viewName !== 'vault');
+  dom.viewLab?.classList.toggle('is-hidden', viewName !== 'lab');
 
   dom.navTree.classList.toggle(
     'is-active',
@@ -489,7 +492,9 @@ function switchView(viewName) {
     viewName === 'sprint' && sprintController.session?.mode === 'discriminator'
   );
   dom.navVault.classList.toggle('is-active', viewName === 'vault');
+  dom.navLab?.classList.toggle('is-active', viewName === 'lab');
 
+  document.dispatchEvent(new CustomEvent('orgocore:viewchange', { detail: viewName }));
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
@@ -1381,6 +1386,10 @@ function bindAppEvents() {
     sprintController.stopTimers();
     renderTrapVault();
     switchView('vault');
+  });
+  dom.navLab?.addEventListener('click', () => {
+    sprintController.stopTimers();
+    switchView('lab');
   });
 
   // Quick strip inside Dependency Tree

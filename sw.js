@@ -1,4 +1,4 @@
-const CACHE_NAME = 'orgocore-jee-cache-v4';
+const CACHE_NAME = 'orgocore-jee-cache-v6';
 
 const PRECACHE_ASSETS = [
   './',
@@ -16,7 +16,17 @@ const PRECACHE_ASSETS = [
   './js/storage.js',
   './js/sm2.js',
   './js/sprint.js',
-  './js/app.js'
+  './js/app.js',
+  './electron-flow-lab/lab.css',
+  './electron-flow-lab/core.js',
+  './electron-flow-lab/lab.js',
+  './electron-flow-lab/scenes/scene1-pi.js',
+  './electron-flow-lab/scenes/scene2-inductive.js',
+  './electron-flow-lab/scenes/scene3-resonance.js',
+  './electron-flow-lab/scenes/scene4-hyper.js',
+  './electron-flow-lab/scenes/scene5-rearr.js',
+  './electron-flow-lab/scenes/scene6-acidbase.js',
+  './electron-flow-lab/scenes/scene7-arom.js'
 ];
 
 self.addEventListener('install', (event) => {
