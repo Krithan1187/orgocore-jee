@@ -2,8 +2,18 @@
  * Scene 3 — Resonance / Mesomeric Push & Pull (+M, -M & Coplanarity)
  *
  * Systems: Phenol (+M), Nitrobenzene (-M), Allyl Carbocation.
+ * Uses strict concerted two-arrow perimeter electron pushing (never jumping
+ * across the ring center) so every carbon and nitrogen obeys the octet rule:
+ *   Phenol (+M):
+ *     Step 1: Arrow 1A (O lone pair → O–C1) + Arrow 1B (C1=C2 π → C2 ortho⁻)
+ *     Step 2: Arrow 2A (C2⁻ lone pair → C2–C3) + Arrow 2B (C3=C4 π → C4 para⁻)
+ *     Step 3: Arrow 3A (C4⁻ lone pair → C4–C5) + Arrow 3B (C5=C6 π → C6 ortho′⁻)
+ *   Nitrobenzene (-M):
+ *     Step 1: Arrow 1A (C1=C2 π → C1–N) + Arrow 1B (N=O π → O⁻), leaving C2 ortho⁺
+ *     Step 2: Perimeter shift (C3=C4 π → C2–C3), moving + from C2 ortho⁺ to C4 para⁺
+ *     Step 3: Perimeter shift (C5=C6 π → C4–C5), moving + from C4 para⁺ to C6 ortho′⁺
  * Includes "Twist 90° (SIR / Break Coplanarity)" toggle that twists the
- * conjugated p-orbital perpendicular and freezes resonance flow immediately.
+ * conjugated 2p orbital perpendicular and freezes resonance flow immediately.
  */
 import {
   C,
@@ -65,7 +75,7 @@ export default {
     q: 'In Phenol (+M), which benzene position NEVER gets electron density?',
     options: ['Ortho', 'Meta', 'Para'],
     correct: 1,
-    why: 'π-delocalization hops two atoms per arrow (ipso → ortho → para → ortho), completely skipping meta.',
+    why: 'Concerted two-arrow shifts form C2=C3 while breaking C3=C4 onto C4, so meta (C3/C5) stays 4-bonded and neutral.',
   },
   captions: (opts) => {
     if (opts.sir === 'twisted') {
@@ -73,29 +83,31 @@ export default {
         {
           at: 0,
           lines: [
-            'Bulky ortho groups (SIR) or forced 90° rotation twist the p-orbital out of the π plane.',
-            'Watch the side-view 2p orbital rotate perpendicular to its neighbor.',
+            'Next: We will try to push electrons across a 90°-twisted substituent (Steric Inhibition of Resonance).',
+            'Why: Bulky ortho groups force the substituent out of the ring plane so its 2p orbital turns perpendicular.',
+            'Watch what happens to resonance when parallel 2p–2p overlap disappears.',
           ],
         },
         {
           at: 0.35,
           lines: [
-            'At 90°, sideways 2p–2p overlap is strictly ZERO (cos 90° = 0).',
-            'The curved electron-pushing arrow hits a geometric wall and cannot cross.',
+            'At 90°, the substituent’s 2p orbital is perpendicular to the ring’s 2p orbitals (0% overlap).',
+            'Electrons cannot cross the gap — the curved arrow stalls and no π electrons move into or out of the ring.',
+            'Why: Resonance requires continuous side-by-side 2p orbital overlap.',
           ],
         },
         {
           at: 0.7,
           lines: [
-            'Zero coplanarity = ZERO resonance! Electrons stay trapped on their original atom.',
-            'Ortho, meta, and para mesomeric charge densities remain locked at 0%.',
+            'Every lone pair and π bond stays trapped on its original atom; ortho, meta, and para stay at 0% ±M charge.',
+            'Why: Without coplanarity, mesomeric (±M) delocalization is completely switched off.',
           ],
         },
         {
           at: 1.0,
           lines: [
-            'Steric Inhibition of Resonance (SIR) shuts off ±M completely while ±I still works.',
-            'Toggle back to Planar (0°) to restore 2p alignment and watch electrons cascade.',
+            'Result: SIR shuts off ±M resonance completely (only through-σ ±I inductive pull/push still operates).',
+            'Switch back to Planar (0°) to re-align the 2p orbitals and watch electrons flow around the ring.',
           ],
         },
       ];
@@ -105,29 +117,30 @@ export default {
         {
           at: 0,
           lines: [
-            'Allyl carbocation (CH₂=CH–CH₂⁺): three parallel 2p orbitals stand coplanar.',
-            'C3 holds an empty p-orbital and a concentrated hot red + charge.',
+            'Next: The C1=C2 π electron pair will swing over into the C2–C3 bond to fill C3’s empty 2p orbital.',
+            'Why: C3 has only 6 valence electrons (hot red +1 charge); spreading that + charge over two carbons lowers energy.',
+            'Watch both ends share the charge while central C2 stays neutral.',
           ],
         },
         {
           at: 0.35,
           lines: [
-            'Curved arrow draws first: the C1=C2 π electron pair swings toward the empty C3 p-orbital.',
-            'Central carbon C2 acts as a relay bridge and never accumulates formal charge.',
+            'The 2 yellow π electrons leave the C1=C2 bond and flow into the C2–C3 space to form a new π bond.',
+            'Why C2 stays neutral: C2 keeps one π bond the whole time (4 bonds = full octet, never overloaded).',
           ],
         },
         {
           at: 0.7,
           lines: [
-            'Second resonance contributor: the π bond now sits at C2=C3 and + shifts to C1.',
-            'Neither contributor exists alone — the real molecule is their weighted blend.',
+            'Now C2=C3 is a double bond and C1 is left with the empty 2p orbital (+1 charge).',
+            'Why both forms matter: Because C1 and C3 are identical, the π electrons smear evenly across all three carbons.',
           ],
         },
         {
           at: 1.0,
           lines: [
-            'Resonance Hybrid: dashed 1.5-order bonds span C1–C2–C3 with cooled +½ on C1 & C3 only.',
-            'Spreading +1 charge over two terminal carbons drops potential energy dramatically.',
+            'Resonance Hybrid: Dashed 1.5-order bonds span C1–C2–C3 with a cooled +½ charge on C1 and C3 only.',
+            'Why it is so stable: Halving the concentrated +1 charge onto two carbons cuts potential energy sharply.',
           ],
         },
       ];
@@ -138,48 +151,51 @@ export default {
         at: 0,
         lines: isPhenol
           ? [
-              'Phenol (+M): oxygen’s 2p lone pair stands parallel to the six benzene 2p orbitals.',
-              'Ring π bonds sit localized in Kekulé structure I before delocalization.',
+              'Next: Oxygen’s lone pair will push into the benzene ring, relaying π electrons around the perimeter.',
+              'Why: Oxygen’s 2p lone pair stands parallel to the ring’s 2p orbitals, letting electrons spread out and lower energy.',
+              'Watch why charge lands ONLY on ortho (C2, C6) and para (C4) — never on meta (C3, C5).',
             ]
           : [
-              `Nitrobenzene (${MINUS}M): the planar ${MINUS}NO₂ π-system aligns parallel to the benzene 2p ring.`,
-              'Strongly electronegative N=O pulls π density out of the conjugated ring.',
+              `Next: The electron-hungry ${MINUS}NO₂ group will pull π electrons out of the benzene ring along the perimeter.`,
+              'Why: Planar N=O aligns its π orbitals with the ring, drawing electron density onto electronegative oxygen.',
+              'Watch why + charge appears ONLY on ortho (C2, C6) and para (C4) — never on meta (C3, C5).',
             ],
       },
       {
         at: 0.35,
         lines: isPhenol
           ? [
-              'Oxygen pushes its lone pair into C=O⁺, kicking the C1=C2 π pair onto ORTHO (C2).',
-              'Notice the curved arrow lands directly on ortho — meta (C3) is bypassed!',
+              'Two arrows move together: O’s lone pair forms C1=O⁺ while the C1=C2 π pair breaks onto ortho C2 (C2⁻).',
+              'Why two arrows? Ipso C1 already has 4 bonds — it must push C1=C2 away to obey the octet rule.',
             ]
           : [
-              `The ring C1=C2 π pair swings up into C=N while N=O shifts onto O${MINUS}.`,
-              'Ortho carbon C2 loses electrons and develops a + charge — meta (C3) is untouched.',
+              `Two arrows move together: C1=C2 π electrons swing into C1=N⁺ while the N=O π pair breaks onto O${MINUS}.`,
+              'Why two arrows? Nitrogen already has 4 bonds (full octet), so N=O must open onto O⁻ as C2 becomes C2⁺.',
             ],
       },
       {
         at: 0.7,
         lines: isPhenol
           ? [
-              'The lone pair cascades from ortho → PARA (C4) → the second ORTHO (C6).',
-              'Every 2-bond π hop skips both meta carbons (C3 and C5).',
+              'Perimeter relay: C2⁻ forms C2=C3 as C3=C4 breaks onto para C4⁻; then C4⁻ forms C4=C5 as C5=C6 breaks onto C6⁻.',
+              'Why meta (C3, C5) is bypassed: Stopping a lone pair on C3 or C5 would give them 5 bonds — violating the octet rule!',
+              'Instead, C3 and C5 merely trade one π bond for another and stay 4-bonded and neutral.',
             ]
           : [
-              'Neighboring π pairs shift toward ortho+, hopping the + hole to PARA (C4) then ORTHO (C6).',
-              'Meta carbons (C3 and C5) never carry +1 in any valid resonance structure.',
+              'Perimeter relay: C3=C4 swings into C2=C3 (moving + to para C4⁺), then C5=C6 swings into C4=C5 (moving + to C6⁺).',
+              'Why meta (C3, C5) is bypassed: Each π shift pivots on C3/C5, so they always keep 4 bonds (octet rule) and never lose a bond.',
             ],
       },
       {
         at: 1.0,
         lines: isPhenol
           ? [
-              `Resonance Hybrid: cool cyan δ${MINUS} halos sit ONLY on ortho & para; meta stays at 0%.`,
-              'Electrophiles therefore attack Phenol exclusively at ortho and para.',
+              `Resonance Hybrid: Cool cyan δ${MINUS} halos sit ONLY on ortho (C2, C6) and para (C4); meta stays 0%.`,
+              'Why it guides reactions: Electron-seeking electrophiles attack Phenol exclusively at the electron-rich ortho & para carbons.',
             ]
           : [
-              'Resonance Hybrid: δ+ sits ONLY on ortho & para, leaving meta relatively less positive.',
-              `Electrophiles avoid the δ+ ortho/para sites and attack Nitrobenzene at META!`,
+              'Resonance Hybrid: δ+ sits ONLY on ortho (C2, C6) and para (C4), leaving meta carbons least electron-poor.',
+              'Why it guides reactions: Electrophiles avoid the δ+ ortho/para sites and attack Nitrobenzene at META!',
             ],
       },
     ];
@@ -206,8 +222,8 @@ export default {
     );
     const sideX = text(pSide, 650, 114, '✕', { size: 24, weight: 800, fill: C.red, anchor: 'middle', baseline: 'central', opacity: 0 });
     text(pSide, 615, 166, sys === 'allyl' ? 'C1' : sys === 'phenol' ? 'O' : 'N', { size: 11.5, weight: 700, fill: C.muted, anchor: 'middle' });
-    text(pSide, 685, 166, sys === 'allyl' ? 'C2' : 'C(ipso)', { size: 11.5, weight: 700, fill: C.muted, anchor: 'middle' });
-    text(pSide, 755, 166, sys === 'allyl' ? 'C3⁺' : 'C(ortho)', { size: 11.5, weight: 700, fill: C.muted, anchor: 'middle' });
+    text(pSide, 685, 166, sys === 'allyl' ? 'C2' : 'C1(ipso)', { size: 11.5, weight: 700, fill: C.muted, anchor: 'middle' });
+    text(pSide, 755, 166, sys === 'allyl' ? 'C3⁺' : 'C2(ortho)', { size: 11.5, weight: 700, fill: C.muted, anchor: 'middle' });
     const sideMsg = text(pSide, 683, 186, '', { size: 11.5, weight: 700, fill: C.cyan, anchor: 'middle' });
 
     /* ---- Right-Bottom: Position Charge Density Meters ---- */
@@ -259,12 +275,13 @@ export default {
       text(pMain, c2.x, 274, 'C2 (0 charge)', { size: 11.5, weight: 700, fill: C.muted, anchor: 'middle' });
       text(pMain, c3.x, 314, 'C3 (Terminal)', { size: 11.5, weight: 700, fill: C.muted, anchor: 'middle' });
 
-      const arrow = new CurvedArrow(pMain, { from: { x: 206, y: 186 }, to: { x: 330, y: 186 }, bend: -0.45 });
+      // Tail directly on electron-rich C1=C2 pi bond -> Head on C2-C3 bond
+      const arrow = new CurvedArrow(pMain, { from: { x: 206, y: 210 }, to: { x: 330, y: 210 }, bend: -0.45 });
       const piPair = new ElectronPair(pMain);
-      const sirBlock = text(pMain, 206, 178, '✕ No Overlap', { size: 13, weight: 800, fill: C.red, anchor: 'middle', opacity: 0 });
+      const sirBlock = text(pMain, 206, 176, '✕ No Overlap', { size: 13, weight: 800, fill: C.red, anchor: 'middle', opacity: 0 });
       const note = text(pMain, 268, 386, '', { size: 12, weight: 700, fill: C.cyan, anchor: 'middle' });
 
-      const movePath = arcSampler({ x: 206, y: 212 }, { x: 330, y: 212 }, -0.28);
+      const movePath = arcSampler({ x: 206, y: 214 }, { x: 330, y: 214 }, -0.28);
 
       return {
         update(t) {
@@ -278,7 +295,7 @@ export default {
 
             b12.set(c1, c2, { r1: 18, r2: 18, piOpacity: 1 - 0.5 * tw });
             b23.set(c2, c3, { r1: 18, r2: 18, piOpacity: 0 });
-            piPair.place(206, 212, { angle: 0.3, gap: 10 });
+            piPair.place(206, 214, { angle: 0.3, gap: 10 });
             arrow.set(0.32 * bell(t, 0.22, 0.6), 0.7);
             setAttrs(sirBlock, { opacity: seg(t, 0.22, 0.42) });
 
@@ -322,7 +339,7 @@ export default {
           if (hyb > 0.02) {
             b12.set(c1, c2, { r1: 18, r2: 18, piOpacity: lerp(0, 0.85, hyb), piDash: '5 4', piColor: C.cyan });
             b23.set(c2, c3, { r1: 18, r2: 18, piOpacity: lerp(1, 0.85, hyb), piDash: hyb > 0.4 ? '5 4' : null, piColor: hyb > 0.4 ? C.cyan : C.bond });
-            piPair.split(lerpPt({ x: 330, y: 212 }, { x: 206, y: 212 }, 0.5 * hyb), { x: 330, y: 212 }, 0.9);
+            piPair.split(lerpPt({ x: 330, y: 214 }, { x: 206, y: 214 }, 0.5 * hyb), { x: 330, y: 214 }, 0.9);
           } else {
             b12.set(c1, c2, { r1: 18, r2: 18, piOpacity: 1 - pMov });
             b23.set(c2, c3, { r1: 18, r2: 18, piOpacity: pMov });
@@ -346,7 +363,7 @@ export default {
             note,
             hyb > 0.5
               ? 'Hybrid: +½ dispersed equally on C1 & C3 · C2 carries ZERO charge'
-              : 'π pair shifts across C2 into empty p-orbital'
+              : 'C1=C2 π pair shifts into C2=C3, moving + to vacated C1'
           );
           setAttrs(note, { fill: hyb > 0.5 ? C.cyan : C.muted });
 
@@ -360,28 +377,39 @@ export default {
     }
 
     /* ================================================================ */
-    /* PHENOL (+M) & NITROBENZENE (-M) RING BRANCH                       */
+    /* PHENOL (+M) & NITROBENZENE (-M) — CONCERTED PERIMETER MECHANISM   */
     /* ================================================================ */
     const isPhenol = sys === 'phenol';
-    const center = { x: 268, y: 256 };
+    const center = { x: 268, y: 254 };
     const R = 72;
-    // v0 = top ipso, v1 = ortho-R, v2 = meta-R, v3 = para, v4 = meta-L, v5 = ortho-L
+    // V[0]=C1(ipso), V[1]=C2(ortho), V[2]=C3(meta), V[3]=C4(para), V[4]=C5(meta), V[5]=C6(ortho')
     const V = [0, 1, 2, 3, 4, 5].map((i) => {
       const a = rad(-90 + i * 60);
       return { x: center.x + R * Math.cos(a), y: center.y + R * Math.sin(a), a };
     });
 
-    // Halos on ortho-R (1), para (3), ortho-L (5)
+    // Radially nudge any perimeter point outward (d > 0) or inward (d < 0) from ring center
+    const outPt = (p, d) => {
+      const dx = p.x - center.x;
+      const dy = p.y - center.y;
+      const L = Math.hypot(dx, dy) || 1;
+      return { x: p.x + (dx / L) * d, y: p.y + (dy / L) * d };
+    };
+    const edgeMid = (i) => lerpPt(V[i], V[(i + 1) % 6], 0.5);
+
+    // Halos on ortho C2 (V[1]), para C4 (V[3]), ortho' C6 (V[5])
     const hO1 = new Halo(pMain);
     const hP = new Halo(pMain);
     const hO2 = new Halo(pMain);
 
-    // 6 ring bonds: b[i] connects V[i] to V[(i+1)%6]
+    // 6 ring bonds: ringBonds[i] connects C(i+1) to C((i+1)%6 + 1)
     const ringBonds = [0, 1, 2, 3, 4, 5].map(() => new Bond(pMain));
     const exoBond = new Bond(pMain);
 
-    // Substituent atoms above V[0]
-    const exoPos = { x: center.x, y: 112 };
+    // Substituent atoms above C1 (V[0])
+    const exoPos = { x: center.x, y: 110 };
+    const oLPos = { x: exoPos.x - 52, y: exoPos.y - 30 };
+    const oRPos = { x: exoPos.x + 52, y: exoPos.y - 30 };
     let auxBond1 = null;
     let auxBond2 = null;
     let exoAtom = null;
@@ -390,33 +418,43 @@ export default {
 
     if (isPhenol) {
       auxBond1 = new Bond(pMain);
-      exoAtom = new Atom(pMain, 'O', exoPos.x, exoPos.y, { chgDx: -24, chgDy: -6 });
+      exoAtom = new Atom(pMain, 'O', exoPos.x, exoPos.y, { chgDx: 23, chgDy: 10 });
       auxAtom1 = new Atom(pMain, 'H', exoPos.x + 48, exoPos.y - 22);
       auxBond1.set(exoPos, { x: exoPos.x + 48, y: exoPos.y - 22 }, { r1: 17, r2: 12 });
     } else {
       auxBond1 = new Bond(pMain);
       auxBond2 = new Bond(pMain);
-      exoAtom = new Atom(pMain, 'N', exoPos.x, exoPos.y, { chgDx: 22, chgDy: 8 });
+      exoAtom = new Atom(pMain, 'N', exoPos.x, exoPos.y, { chgDx: 23, chgDy: 10 });
       exoAtom.charge('+', 1, C.red);
-      auxAtom1 = new Atom(pMain, 'O', exoPos.x - 52, exoPos.y - 30, { chgDx: -22, chgDy: -6 });
-      auxAtom2 = new Atom(pMain, 'O', exoPos.x + 52, exoPos.y - 30, { chgDx: 22, chgDy: -6 });
+      auxAtom1 = new Atom(pMain, 'O', oLPos.x, oLPos.y, { chgDx: -22, chgDy: -6 });
+      auxAtom2 = new Atom(pMain, 'O', oRPos.x, oRPos.y, { chgDx: 22, chgDy: -6 });
     }
 
-    // Ring carbon atoms (with radial outward charge offsets!) + position labels placed outside charge badges
-    const ringAtoms = V.map((v) =>
+    // Ring carbons labeled C1..C6 with clean outward charge offsets
+    const chgOffsets = [
+      [0, -26],
+      [27, -15],
+      [26, 14],
+      [0, 27],
+      [-26, 14],
+      [-27, -15],
+    ];
+    const ringAtoms = V.map((v, i) =>
       new Atom(pMain, 'C', v.x, v.y, {
-        r: 15,
-        size: 13,
-        chgDx: 27 * Math.cos(v.a),
-        chgDy: 27 * Math.sin(v.a),
+        r: 15.5,
+        label: `C${i + 1}`,
+        size: 11.5,
+        chgDx: chgOffsets[i][0],
+        chgDy: chgOffsets[i][1],
       })
     );
+
     const posLabels = [
-      [V[1].x + 46, V[1].y - 12, 'ortho'],
-      [V[2].x + 34, V[2].y + 12, 'meta (0%)'],
-      [V[3].x, V[3].y + 46, 'para'],
-      [V[4].x - 34, V[4].y + 12, 'meta (0%)'],
-      [V[5].x - 46, V[5].y - 12, 'ortho'],
+      [V[1].x + 50, V[1].y - 14, 'ortho'],
+      [V[2].x + 40, V[2].y + 18, 'meta (0%)'],
+      [V[3].x, V[3].y + 47, 'para'],
+      [V[4].x - 40, V[4].y + 18, 'meta (0%)'],
+      [V[5].x - 50, V[5].y - 14, 'ortho′'],
     ].map(([lx, ly, str]) =>
       text(pMain, lx, ly, str, {
         size: 11,
@@ -426,42 +464,76 @@ export default {
       })
     );
 
-    // Moving electron pair + curved arrows
-    const pair = new ElectronPair(pMain);
-    const arrow1 = new CurvedArrow(pMain);
-    const arrow2 = new CurvedArrow(pMain);
+    // TWO simultaneous (staggered) moving electron pairs + concerted perimeter curved arrows!
+    const pairA = new ElectronPair(pMain);
+    const pairB = new ElectronPair(pMain);
 
-    const edgeMid = (i) => lerpPt(V[i], V[(i + 1) % 6], 0.5);
+    const arrow1A = new CurvedArrow(pMain);
+    const arrow1B = new CurvedArrow(pMain);
+    const arrow2A = new CurvedArrow(pMain);
+    const arrow2B = new CurvedArrow(pMain);
+    const arrow3A = new CurvedArrow(pMain);
+    const arrow3B = new CurvedArrow(pMain);
+
     const exoMid = lerpPt(exoPos, V[0], 0.5);
+    const oLonePt = { x: exoPos.x - 21, y: exoPos.y + 3 };
+    const c2LonePt = { x: V[1].x + 18, y: V[1].y + 4 };
+    const c4LoneRPt = { x: V[3].x + 15, y: V[3].y + 8 };
+    const c4LoneLPt = { x: V[3].x - 15, y: V[3].y + 8 };
+    const c4LoneMid = { x: V[3].x, y: V[3].y + 19 };
+    const c6LonePt = { x: V[5].x - 18, y: V[5].y + 4 };
+
+    let path1A, path1B, path2A, path2B, path3A, path3B;
 
     if (isPhenol) {
-      // Step 1: O lone pair -> C=O, and b0 (V0=V1) -> V1 (ortho-R)
-      arrow1.geometry({ x: exoPos.x - 24, y: exoPos.y + 4 }, exoMid, -0.45);
-      arrow2.geometry(edgeMid(0), { x: V[1].x + 14, y: V[1].y - 10 }, -0.45);
+      // Step 1 (O -> C2 ortho):
+      //   1A: O lone pair -> O–C1 bond (forming C1=O+)
+      //   1B: C1=C2 pi bond -> C2 ortho (forming C2- lone pair)
+      arrow1A.geometry(oLonePt, { x: exoMid.x - 5, y: exoMid.y }, -0.56);
+      arrow1B.geometry(outPt(edgeMid(0), 6), { x: V[1].x + 6, y: V[1].y - 16 }, 0.58);
+      path1A = arcSampler(oLonePt, { x: exoMid.x - 4, y: exoMid.y }, -0.42);
+      path1B = arcSampler(outPt(edgeMid(0), -3), c2LonePt, 0.45);
+
+      // Step 2 (C2 ortho -> C4 para):
+      //   2A: C2- lone pair -> C2–C3 bond (forming C2=C3)
+      //   2B: C3=C4 pi bond -> C4 para (so C3 meta never exceeds 4 bonds!)
+      arrow2A.geometry(c2LonePt, outPt(edgeMid(1), 6), 0.58);
+      arrow2B.geometry(outPt(edgeMid(2), 6), c4LoneRPt, 0.58);
+      path2A = arcSampler(c2LonePt, outPt(edgeMid(1), -3), 0.45);
+      path2B = arcSampler(outPt(edgeMid(2), -3), c4LoneMid, 0.45);
+
+      // Step 3 (C4 para -> C6 ortho'):
+      //   3A: C4- lone pair -> C4–C5 bond (forming C4=C5)
+      //   3B: C5=C6 pi bond -> C6 ortho' (so C5 meta never exceeds 4 bonds!)
+      arrow3A.geometry(c4LoneLPt, outPt(edgeMid(3), 6), 0.58);
+      arrow3B.geometry(outPt(edgeMid(4), 6), c6LonePt, 0.58);
+      path3A = arcSampler(c4LoneMid, outPt(edgeMid(3), -3), 0.45);
+      path3B = arcSampler(outPt(edgeMid(4), -3), c6LonePt, 0.45);
     } else {
-      // Step 1 (-M): b0 (V0=V1) -> C=N, and N=O_R -> O_R^-
-      arrow1.geometry(edgeMid(0), exoMid, 0.45);
-      arrow2.geometry(lerpPt(exoPos, { x: exoPos.x + 52, y: exoPos.y - 30 }, 0.5), { x: exoPos.x + 56, y: exoPos.y - 44 }, -0.45);
+      // Nitrobenzene (-M):
+      // Step 1 (2 concerted arrows so N+ never exceeds 4 bonds!):
+      //   1A: C1=C2 pi bond -> C1–N bond (forming C1=N+ and leaving C2+ ortho)
+      //   1B: N=O_R pi bond -> O_R^-
+      const noRMid = lerpPt(exoPos, oRPos, 0.5);
+      const oRLone = { x: oRPos.x + 16, y: oRPos.y - 12 };
+      arrow1A.geometry(outPt(edgeMid(0), 6), { x: exoMid.x + 6, y: exoMid.y }, -0.58);
+      arrow1B.geometry(noRMid, { x: oRPos.x + 4, y: oRPos.y - 16 }, -0.55);
+      path1A = arcSampler(outPt(edgeMid(0), -3), { x: exoMid.x + 4, y: exoMid.y }, -0.44);
+      path1B = arcSampler(noRMid, oRLone, -0.42);
+
+      // Step 2 (Perimeter pi-bond shift: C3=C4 -> C2=C3, moving + from C2+ to C4+):
+      arrow2A.geometry(outPt(edgeMid(2), 6), outPt(edgeMid(1), 6), -0.58);
+      path2A = arcSampler(outPt(edgeMid(2), -3), outPt(edgeMid(1), -3), -0.45);
+      path2B = () => oRLone;
+
+      // Step 3 (Perimeter pi-bond shift: C5=C6 -> C4=C5, moving + from C4+ to C6+):
+      arrow3A.geometry(outPt(edgeMid(4), 6), outPt(edgeMid(3), 6), -0.58);
+      path3A = arcSampler(outPt(edgeMid(4), -3), outPt(edgeMid(3), -3), -0.45);
+      path3B = () => oRLone;
     }
 
-    const arrowHop2 = new CurvedArrow(pMain); // ortho-R -> para
-    const arrowHop3 = new CurvedArrow(pMain); // para -> ortho-L
-    if (isPhenol) {
-      arrowHop2.geometry(V[1], V[3], -0.35);
-      arrowHop3.geometry(V[3], V[5], -0.35);
-    } else {
-      arrowHop2.geometry(edgeMid(2), edgeMid(1), 0.45);
-      arrowHop3.geometry(edgeMid(4), edgeMid(3), 0.45);
-    }
-
-    const sirBanner = new Tag(pMain, center.x, 150, '90° SIR: Coplanarity Broken → No Flow', { color: C.red });
-    const footerTxt = text(pMain, center.x, 404, '', { size: 11.5, weight: 700, fill: C.cyan, anchor: 'middle' });
-
-    const hop1Path = isPhenol
-      ? arcSampler({ x: exoPos.x - 22, y: exoPos.y }, V[1], -0.25)
-      : arcSampler(edgeMid(0), { x: exoPos.x + 52, y: exoPos.y - 30 }, 0.25);
-    const hop2Path = arcSampler(V[1], V[3], -0.28);
-    const hop3Path = arcSampler(V[3], V[5], -0.28);
+    const sirBanner = new Tag(pMain, center.x, 148, '90° SIR: Coplanarity Broken → No Flow', { color: C.red });
+    const footerTxt = text(pMain, center.x, 405, '', { size: 11.5, weight: 700, fill: C.cyan, anchor: 'middle' });
 
     return {
       update(t) {
@@ -482,7 +554,8 @@ export default {
             const hy = lerp(exoPos.y - 22, exoPos.y - 34, tw);
             auxAtom1.move(hx, hy);
             auxBond1.set(exoPos, { x: hx, y: hy }, { r1: 17, r2: 12 });
-            pair.place(exoPos.x - 24, exoPos.y, { angle: Math.PI / 2, gap: 9 });
+            pairA.place(oLonePt.x, oLonePt.y, { angle: Math.PI / 2, gap: 9 });
+            pairB.place(outPt(edgeMid(0), -3).x, outPt(edgeMid(0), -3).y, { angle: rad(-30), gap: 9 });
           } else {
             const dx = lerp(52, 16, tw);
             auxAtom1.move(exoPos.x - dx, exoPos.y - 30);
@@ -491,23 +564,27 @@ export default {
             auxBond2.set(exoPos, { x: exoPos.x + dx, y: exoPos.y - 30 }, { r1: 17, r2: 17, piOpacity: 1 });
             auxAtom1.charge(MINUS, 1, C.cyan);
             auxAtom2.charge('');
-            pair.place(exoPos.x - dx - 18, exoPos.y - 36, { angle: 0.5, gap: 8 });
+            pairA.place(outPt(edgeMid(0), -3).x, outPt(edgeMid(0), -3).y, { angle: rad(-30), gap: 9 });
+            pairB.hide();
           }
 
-          // Kekule I stays frozen
+          // Kekulé I stays frozen
           [1, 0, 1, 0, 1, 0].forEach((pi, i) =>
-            ringBonds[i].set(V[i], V[(i + 1) % 6], { r1: 15, r2: 15, inner: center, piOpacity: pi })
+            ringBonds[i].set(V[i], V[(i + 1) % 6], { r1: 15.5, r2: 15.5, inner: center, piOpacity: pi })
           );
-          exoBond.set(V[0], exoPos, { r1: 15, r2: 17, piOpacity: 0 });
+          exoBond.set(V[0], exoPos, { r1: 15.5, r2: 17, piOpacity: 0 });
           ringAtoms.forEach((a) => a.charge(''));
+          if (isPhenol) exoAtom.charge('');
           hO1.set({ x: V[1].x, y: V[1].y, r: 0, opacity: 0, t });
           hP.set({ x: V[3].x, y: V[3].y, r: 0, opacity: 0, t });
           hO2.set({ x: V[5].x, y: V[5].y, r: 0, opacity: 0, t });
 
-          arrow1.set(0.35 * bell(t, 0.2, 0.65), 0.7);
-          arrow2.set(0, 0);
-          arrowHop2.set(0, 0);
-          arrowHop3.set(0, 0);
+          arrow1A.set(0.35 * bell(t, 0.2, 0.65), 0.7);
+          arrow1B.set(0, 0);
+          arrow2A.set(0, 0);
+          arrow2B.set(0, 0);
+          arrow3A.set(0, 0);
+          arrow3B.set(0, 0);
           sirBanner.set({ opacity: seg(t, 0.18, 0.36) });
           stageTag.set({ str: 'SIR Blocked', color: C.red });
           setText(footerTxt, 'Orthogonal p-orbitals cannot overlap → ±M drops to ZERO');
@@ -521,7 +598,7 @@ export default {
           return;
         }
 
-        /* ---- Planar conjugated cascade ---- */
+        /* ---- Planar concerted two-arrow cascade ---- */
         sirBanner.set({ opacity: 0 });
         sideExoOrb.set({ phi: 0 });
         sideRing1.set({ phi: 0 });
@@ -531,38 +608,55 @@ export default {
         setText(sideMsg, 'Coplanar 2p array → continuous π channel');
         setAttrs(sideMsg, { fill: C.cyan });
 
-        // Timeline windows:
-        // [0.04..0.27] I -> II (ortho-R)
-        // [0.30..0.52] II -> III (para)
-        // [0.55..0.74] III -> IV (ortho-L)
-        // [0.76..0.96] Blend into Resonance Hybrid
-        const a1 = seg(t, 0.04, 0.16);
-        const m1 = ease(seg(t, 0.13, 0.27));
-        const a2 = seg(t, 0.3, 0.41);
-        const m2 = ease(seg(t, 0.38, 0.52));
-        const a3 = seg(t, 0.55, 0.65);
-        const m3 = ease(seg(t, 0.62, 0.75));
-        const hyb = ease(seg(t, 0.78, 0.95));
+        // Timeline engineered so t = 0, 0.35, 0.50, 0.70, 1.00 each highlight a crisp stage:
+        //   Step 1 (I  -> II,  ortho C2):  t ∈ [0.03 .. 0.38] (visible at t = 0.35!)
+        //   Step 2 (II -> III, para C4):   t ∈ [0.39 .. 0.63] (mid-flight at t = 0.50!)
+        //   Step 3 (III -> IV, ortho' C6): t ∈ [0.64 .. 0.87] (in-flight at t = 0.70!)
+        //   Hybrid (IV -> Hybrid):         t ∈ [0.88 .. 0.98] (complete at t = 1.00!)
+        const a1A = seg(t, 0.03, 0.14);
+        const a1B = seg(t, 0.07, 0.18);
+        const fade1 = 1 - seg(t, 0.36, 0.39);
+        const m1A = ease(seg(t, 0.11, 0.31));
+        const m1B = ease(seg(t, 0.15, 0.36));
 
-        arrow1.set(a1, 1 - seg(t, 0.24, 0.3));
-        arrow2.set(a1, 1 - seg(t, 0.24, 0.3));
-        arrowHop2.set(a2, 1 - seg(t, 0.49, 0.55));
-        arrowHop3.set(a3, 1 - seg(t, 0.72, 0.78));
+        const a2A = seg(t, 0.39, 0.46);
+        const a2B = seg(t, 0.42, 0.49);
+        const fade2 = 1 - seg(t, 0.61, 0.64);
+        const m2A = ease(seg(t, 0.43, 0.58));
+        const m2B = ease(seg(t, 0.46, 0.61));
 
-        // Interpolate ring bond pi orders across I -> II -> III -> IV -> Hybrid
-        const kI = [1, 0, 1, 0, 1, 0];
-        const kII = [0, 0, 1, 0, 1, 0];
-        const kIII = [0, 1, 0, 0, 1, 0];
-        const kIV = [0, 1, 0, 1, 0, 0];
+        const a3A = seg(t, 0.64, 0.685);
+        const a3B = seg(t, 0.66, 0.70);
+        const fade3 = 1 - seg(t, 0.85, 0.88);
+        const m3A = ease(seg(t, 0.665, 0.81));
+        const m3B = ease(seg(t, 0.685, 0.84));
+
+        const hyb = ease(seg(t, 0.88, 0.98));
+
+        // Draw concerted curved arrows (2 simultaneous arrows per step in Phenol; 2 in Step 1 + perimeter shifts in Nitro)
+        arrow1A.set(a1A, fade1);
+        arrow1B.set(a1B, fade1);
+        arrow2A.set(a2A, fade2);
+        arrow2B.set(isPhenol ? a2B : 0, isPhenol ? fade2 : 0);
+        arrow3A.set(a3A, fade3);
+        arrow3B.set(isPhenol ? a3B : 0, isPhenol ? fade3 : 0);
+
+        // Dynamically form and break each perimeter pi-bond in exact sync with staggered pairA & pairB!
+        //   b0 (C1=C2): breaks with m1B (Phenol) or m1A (Nitro)
+        //   b1 (C2=C3): forms with m2A
+        //   b2 (C3=C4): breaks with m2B (Phenol) or m2A (Nitro)
+        //   b3 (C4=C5): forms with m3A
+        //   b4 (C5=C6): breaks with m3B (Phenol) or m3A (Nitro)
+        //   b5 (C6-C1): 0 in I..IV, partial in Hybrid
+        const piOrders = isPhenol
+          ? [1 - m1B, m2A, 1 - m2B, m3A, 1 - m3B, 0]
+          : [1 - m1A, m2A, 1 - m2A, m3A, 1 - m3A, 0];
 
         for (let i = 0; i < 6; i++) {
-          let pi = lerp(kI[i], kII[i], m1);
-          pi = lerp(pi, kIII[i], m2);
-          pi = lerp(pi, kIV[i], m3);
-          const hybPi = lerp(pi, 0.78, hyb);
+          const hybPi = lerp(piOrders[i], 0.78, hyb);
           ringBonds[i].set(V[i], V[(i + 1) % 6], {
-            r1: 15,
-            r2: 15,
+            r1: 15.5,
+            r2: 15.5,
             inner: center,
             piOpacity: hybPi,
             piDash: hyb > 0.45 ? '5 4' : null,
@@ -570,10 +664,10 @@ export default {
           });
         }
 
-        // Exocyclic C=O / C=N pi character
-        const exoPi = lerp(m1, 0.65, hyb);
+        // Exocyclic C1=O+ / C1=N+ double-bond formation
+        const exoPi = lerp(m1A, 0.68, hyb);
         exoBond.set(V[0], exoPos, {
-          r1: 15,
+          r1: 15.5,
           r2: 17,
           piOpacity: exoPi,
           piDash: hyb > 0.45 ? '4 3' : null,
@@ -581,36 +675,58 @@ export default {
         });
 
         if (isPhenol) {
-          exoAtom.charge(hyb > 0.5 ? 'δ+' : m1 > 0.5 ? '+' : '', Math.max(m1, hyb), C.amber);
+          exoAtom.charge(hyb > 0.5 ? 'δ+' : m1A > 0.5 ? '+' : '', Math.max(m1A, hyb), C.amber);
         } else {
-          auxBond1.set(exoPos, { x: exoPos.x - 52, y: exoPos.y - 30 }, { r1: 17, r2: 17, piOpacity: 0 });
-          auxBond2.set(exoPos, { x: exoPos.x + 52, y: exoPos.y - 30 }, {
+          auxBond1.set(exoPos, oLPos, { r1: 17, r2: 17, piOpacity: 0 });
+          auxBond2.set(exoPos, oRPos, {
             r1: 17,
             r2: 17,
-            piOpacity: lerp(1 - m1, 0.55, hyb),
+            piOpacity: lerp(1 - m1B, 0.55, hyb),
             piDash: hyb > 0.45 ? '4 3' : null,
           });
           auxAtom1.charge(MINUS, 1, C.cyan);
-          auxAtom2.charge(hyb > 0.5 ? `δ${MINUS}` : m1 > 0.5 ? MINUS : '', Math.max(m1, hyb), C.cyan);
+          auxAtom2.charge(hyb > 0.5 ? `δ${MINUS}` : m1B > 0.5 ? MINUS : '', Math.max(m1B, hyb), C.cyan);
         }
 
-        // Moving electron pair position
-        if (hyb > 0.55) {
-          pair.hide();
-        } else if (t < 0.29) {
-          pair.along(hop1Path, m1, { opacity: 1 - hyb });
-        } else if (t < 0.54) {
-          if (isPhenol) pair.along(hop2Path, m2);
-          else pair.place(exoPos.x + 68, exoPos.y - 38, { angle: 0.4, gap: 8 });
+        // Position BOTH staggered yellow electron pairs (pairA & pairB) along actual perimeter bonds!
+        const pairOp = 1 - seg(hyb, 0.15, 0.75);
+        if (pairOp <= 0.01) {
+          pairA.hide();
+          pairB.hide();
+        } else if (t < 0.385) {
+          // Step 1: both pairs move simultaneously (staggered) along O->O=C1 and C1=C2->C2 (or C1=C2->C1=N and N=O->O-)
+          pairA.along(path1A, m1A, { opacity: pairOp });
+          pairB.along(path1B, m1B, { opacity: pairOp });
+        } else if (t < 0.635) {
+          // Step 2: Phenol moves C2- -> C2=C3 AND C3=C4 -> C4-; Nitro moves C3=C4 -> C2=C3 while pairB rests on O_R-
+          pairA.along(path2A, m2A, { opacity: pairOp });
+          if (isPhenol) {
+            pairB.along(path2B, m2B, { opacity: pairOp });
+          } else {
+            const p = path2B(0);
+            pairB.place(p.x, p.y, { angle: 0.5, gap: 8.5, opacity: pairOp });
+          }
         } else {
-          if (isPhenol) pair.along(hop3Path, m3, { opacity: 1 - hyb });
-          else pair.place(exoPos.x + 68, exoPos.y - 38, { angle: 0.4, gap: 8, opacity: 1 - hyb });
+          // Step 3: Phenol moves C4- -> C4=C5 AND C5=C6 -> C6-; Nitro moves C5=C6 -> C4=C5 while pairB rests on O_R-
+          pairA.along(path3A, m3A, { opacity: pairOp });
+          if (isPhenol) {
+            pairB.along(path3B, m3B, { opacity: pairOp });
+          } else {
+            const p = path3B(0);
+            pairB.place(p.x, p.y, { angle: 0.5, gap: 8.5, opacity: pairOp });
+          }
         }
 
-        // Charge weights on ortho-R (w1), para (wP), ortho-L (w2)
-        const w1 = lerp(m1 * (1 - m2), 0.55, hyb);
-        const wP = lerp(m2 * (1 - m3), 0.55, hyb);
-        const w2 = lerp(m3, 0.55, hyb);
+        // Charge weights on ortho C2 (w1), para C4 (wP), ortho' C6 (w2)
+        const c2Gain = isPhenol ? m1B : m1A;
+        const c2Lose = m2A;
+        const c4Gain = isPhenol ? m2B : m2A;
+        const c4Lose = m3A;
+        const c6Gain = isPhenol ? m3B : m3A;
+
+        const w1 = lerp(c2Gain * (1 - c2Lose), 0.58, hyb);
+        const wP = lerp(c4Gain * (1 - c4Lose), 0.58, hyb);
+        const w2 = lerp(c6Gain, 0.58, hyb);
         const heat = isPhenol ? lerp(0.35, 0.05, hyb) : lerp(0.95, 0.55, hyb);
         const sym = isPhenol ? (hyb > 0.5 ? `δ${MINUS}` : MINUS) : hyb > 0.5 ? 'δ+' : '+';
         const chgCol = isPhenol ? C.cyan : C.red;
@@ -632,21 +748,30 @@ export default {
         const stName =
           hyb > 0.5
             ? 'Resonance Hybrid'
-            : m3 > 0.4
-              ? 'Contributor IV (Ortho′)'
-              : m2 > 0.4
-                ? 'Contributor III (Para)'
-                : m1 > 0.4
-                  ? 'Contributor II (Ortho)'
-                  : 'Contributor I';
+            : c6Gain > 0.4
+              ? 'IV · C6 Ortho′'
+              : c4Gain > 0.4
+                ? 'III · C4 Para'
+                : c2Gain > 0.4
+                  ? 'II · C2 Ortho'
+                  : 'Kekulé I';
         stageTag.set({ str: stName, color: hyb > 0.5 ? chgCol : C.teal });
 
-        setText(
-          footerTxt,
+        const stepSummary =
           hyb > 0.5
-            ? `Hybrid: ${sym} appears ONLY at ortho & para · Meta stays strictly 0%`
-            : `2-carbon π hops visit ortho → para → ortho (skipping meta)`
-        );
+            ? `Hybrid: ${sym} sits ONLY at C2, C4, C6 · C3 & C5 (meta) stay strictly 0%`
+            : t < 0.385
+              ? isPhenol
+                ? 'Step 1: O lone pair → O=C1 while C1=C2 π breaks onto C2 (ortho⁻)'
+                : 'Step 1: C1=C2 π → C1=N⁺ while N=O breaks onto O⁻ (leaving ortho C2⁺)'
+              : t < 0.635
+                ? isPhenol
+                  ? 'Step 2: C2⁻ forms C2=C3 while C3=C4 π breaks onto C4 (para⁻)'
+                  : 'Step 2: C3=C4 π shifts to C2=C3 along perimeter → + moves to para C4⁺'
+                : isPhenol
+                  ? 'Step 3: C4⁻ forms C4=C5 while C5=C6 π breaks onto C6 (ortho′⁻)'
+                  : 'Step 3: C5=C6 π shifts to C4=C5 along perimeter → + moves to ortho′ C6⁺';
+        setText(footerTxt, stepSummary);
         setAttrs(footerTxt, { fill: hyb > 0.5 ? chgCol : C.muted });
 
         const oMeter = hyb > 0.05 ? lerp(Math.max(w1, w2), 0.78, hyb) : Math.max(w1, w2);

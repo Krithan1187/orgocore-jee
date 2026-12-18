@@ -203,7 +203,7 @@
 }
 
 .efl-cap-tag {
-  grid-row: 1 / span 2;
+  grid-row: 1 / span 3;
   align-self: center;
   font-size: 0.68rem;
   font-weight: 700;
@@ -218,13 +218,23 @@
 
 .efl-cap-line {
   margin: 0;
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   line-height: 1.38;
   color: var(--text-primary);
 }
 
 .efl-cap-2 {
   color: var(--text-secondary);
+}
+
+.efl-cap-3 {
+  color: var(--accent-primary);
+  font-size: 0.81rem;
+  font-weight: 500;
+}
+
+.efl-cap-3:empty {
+  display: none;
 }
 
 /* JEE Trap Pill (Highlights at t = 1.0) */

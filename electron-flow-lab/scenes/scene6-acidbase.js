@@ -58,29 +58,31 @@ export default {
         {
           at: 0,
           lines: [
-            'Basicity measures how eagerly a lone pair grabs an incoming proton (H⁺).',
-            'Both Methylamine (left) and Aniline (right) start with one lone pair on nitrogen.',
+            'Next: An incoming proton (H⁺) will approach Methylamine (left) and Aniline (right) to test basic strength.',
+            'Why it matters: A strong base needs its nitrogen lone pair sitting freely on N, ready to donate to H⁺.',
+            'Watch where Aniline’s nitrogen lone pair goes before H⁺ even arrives.',
           ],
         },
         {
           at: 0.35,
           lines: [
-            'In CH₃NH₂, +I methyl push keeps the yellow lone pair concentrated and exposed on N.',
-            'In Aniline, +M resonance sucks N’s lone pair backward into the benzene π-ring!',
+            'In CH₃NH₂, the +I methyl group pushes electron density toward N, keeping the yellow lone pair exposed on N.',
+            'In Aniline, +M resonance pulls N’s lone pair into the benzene ring (C=N⁺ forms as ring π breaks onto C2⁻).',
+            'Why: Parallel 2p orbitals in Aniline spread N’s lone pair into the ring, hiding it from H⁺.',
           ],
         },
         {
           at: 0.7,
           lines: [
-            'Incoming H⁺ approaches both nitrogens: CH₃NH₂ shoots a curved arrow to capture H⁺.',
-            'On Aniline, N is electron-depleted (δ+) — H⁺ fails to bind and deflects away!',
+            'CH₃NH₂’s exposed lone pair shoots out to form an N–H bond and capture H⁺ cleanly.',
+            'On Aniline, N is now electron-poor (δ+) — its lone pair is busy in the ring, so H⁺ bounces off!',
           ],
         },
         {
           at: 1.0,
           lines: [
-            'CH₃NH₂ (pK_b = 3.38) is ~1,000,000× stronger as a base than Aniline (pK_b = 9.38).',
-            'Delocalization helps ACIDITY (cools anion) but hurts BASICITY (hides lone pair).',
+            'Result: Methylamine (pK_b = 3.38) is ~1,000,000× stronger as a base than Aniline (pK_b = 9.38).',
+            'Key contrast: Resonance helps ACIDS (spreads out A⁻ charge) but weakens BASES (hides the lone pair).',
           ],
         },
       ];
@@ -90,29 +92,30 @@ export default {
         {
           at: 0,
           lines: [
-            'To compare acid strength, always pull off H⁺ and inspect the CONJUGATE BASE (A⁻)!',
-            'Ethanol (left) and Phenol (right) both begin with an −O–H bond.',
+            'Next: Both Ethanol (left) and Phenol (right) will lose H⁺ so we can compare their conjugate bases.',
+            'Why: An acid releases H⁺ easily ONLY if the leftover negative charge on O⁻ can be cooled and stabilized.',
+            'Watch which O⁻ spreads its negative charge out — and which stays stuck hot red.',
           ],
         },
         {
           at: 0.35,
           lines: [
-            'H⁺ detaches, leaving a concentrated −1 charge and hot red halo on both oxygens.',
-            'Which conjugate base can cool that unstable negative charge?',
+            'The O–H σ electrons stay behind on oxygen as H⁺ leaves, putting a concentrated −1 charge on both oxygens.',
+            'Both conjugate bases start hot red — now watch how each carbon skeleton responds to O⁻.',
           ],
         },
         {
           at: 0.7,
           lines: [
-            'Ethoxide’s sp³ ethyl group (+I) blocks resonance and pushes MORE density onto O⁻!',
-            'Phenoxide pushes O⁻ electrons into the benzene ring across ortho & para carbons.',
+            'In Ethoxide (left), the sp³ ethyl group has no π bonds (no resonance) and pushes +I density onto O⁻ — heating it up!',
+            'In Phenoxide (right), O⁻’s lone pair pushes into the benzene ring, spreading negative charge onto ortho & para carbons.',
           ],
         },
         {
           at: 1.0,
           lines: [
-            'Cooler conjugate base = Stronger acid! Phenol (pK_a 10) beats Ethanol (pK_a ~16) by 10⁶×.',
-            'Ethoxide stays hot red and fiercely re-grabs H⁺.',
+            'Result: Cooler phenoxide makes Phenol (pK_a 10) ~1,000,000× more acidic than Ethanol (pK_a ~16).',
+            'Why: Hot red Ethoxide desperately re-grabs H⁺, whereas resonance-cooled Phenoxide is happy to let H⁺ go.',
           ],
         },
       ];
@@ -121,29 +124,30 @@ export default {
       {
         at: 0,
         lines: [
-          'Compare Acetic acid (CH₃COOH) vs. Trifluoroacetic acid (CF₃COOH) via conjugate bases.',
-          'Both molecules start neutral before releasing H⁺.',
+          'Next: Acetic acid (CH₃COOH) and Trifluoroacetic acid (CF₃COOH) will release H⁺ to form carboxylate ions.',
+          'Why: Both ions share O⁻ across two oxygens by resonance, so the tie-breaker is how −CH₃ vs −CF₃ pulls σ electrons.',
+          'Watch which conjugate base cools faster to icy cyan.',
         ],
       },
       {
         at: 0.35,
         lines: [
-          'H⁺ detaches from both −OH groups, leaving hot negative charge on O⁻.',
-          'Both carboxylates enjoy equal 2-oxygen resonance — so what breaks the tie?',
+          'H⁺ detaches from −OH, leaving the bonding electron pair on O⁻; both carboxylates immediately delocalize O⁻ across both oxygens.',
+          'Since resonance is identical on both sides, the inductive effect of the attached group decides the winner.',
         ],
       },
       {
         at: 0.7,
         lines: [
-          `On the left, +I of −CH₃ slightly intensifies negative charge on carboxylate.`,
-          `On the right, three fluorines exert massive ${MINUS}I pull, draining charge away from O${MINUS}!`,
+          'Left (CH₃COO⁻): −CH₃ pushes +I σ electrons toward the carboxylate, slightly concentrating the negative charge.',
+          `Right (CF₃COO⁻): Three electronegative fluorines exert massive ${MINUS}I pull through the σ bonds, draining negative charge away!`,
         ],
       },
       {
         at: 1.0,
         lines: [
-          'CF₃COO⁻ cools to icy cyan (pK_a = 0.23) vs. warmer CH₃COO⁻ (pK_a = 4.76) — ~34,000× stronger!',
-          `Rule: ${MINUS}I / ${MINUS}M disperses anion charge → stronger acid; +I concentrates charge → weaker acid.`,
+          'Result: CF₃COO⁻ cools to icy cyan (pK_a 0.23), making CF₃COOH ~34,000× stronger than CH₃COOH (pK_a 4.76).',
+          `Why: Any ${MINUS}I or ${MINUS}M group that pulls electron density away from A⁻ stabilizes it and boosts acidity.`,
         ],
       },
     ];
@@ -200,10 +204,16 @@ export default {
           anchor: 'middle',
         });
 
-        const resArrow = new CurvedArrow(parent, {
-          from: { x: oBot.x - 16, y: oBot.y - 10 },
-          to: { x: oTop.x - 16, y: oTop.y + 10 },
-          bend: 0.45,
+        // Concerted two-arrow carboxylate resonance (O- -> C-O bond AND C=O pi -> O-)
+        const resArrowA = new CurvedArrow(parent, {
+          from: { x: oBot.x - 2, y: oBot.y - 18 },
+          to: { x: (c.x + oBot.x) / 2 + 4, y: (c.y + oBot.y) / 2 - 2 },
+          bend: -0.5,
+        });
+        const resArrowB = new CurvedArrow(parent, {
+          from: { x: (c.x + oTop.x) / 2 + 4, y: (c.y + oTop.y) / 2 + 2 },
+          to: { x: oTop.x - 2, y: oTop.y + 18 },
+          bend: -0.5,
         });
         const pair = new ElectronPair(parent);
 
@@ -219,7 +229,7 @@ export default {
         const aH = new Atom(parent, 'H', hStart.x, hStart.y);
         const foot = text(parent, x0 + 201, 260, '', { size: 11.5, weight: 700, fill: C.muted, anchor: 'middle' });
 
-        return { c, oTop, oBot, sub, hStart, hTop, hBot, hSub, bTop, bBot, bOH, chev, resArrow, pair, aOTop, aOBot, aH, foot };
+        return { c, oTop, oBot, sub, hStart, hTop, hBot, hSub, bTop, bBot, bOH, chev, resArrowA, resArrowB, pair, aOTop, aOBot, aH, foot };
       };
 
       const L = buildCarbox(pL, 12, false);
@@ -259,7 +269,9 @@ export default {
               piDash: '4 3',
               piColor: C.cyan,
             });
-            S.resArrow.set(seg(t, 0.36, 0.62), 1 - seg(t, 0.72, 0.9));
+            const fadeCarbox = 1 - seg(t, 0.74, 0.9);
+            S.resArrowA.set(seg(t, 0.36, 0.56), fadeCarbox);
+            S.resArrowB.set(seg(t, 0.4, 0.6), fadeCarbox);
 
             // Electron pair moves from O-H bond onto O-, then delocalizes
             S.pair.place(lerp(S.oBot.x + 32, S.oBot.x - 6, uDet), lerp(S.oBot.y, S.c.y, 0.45 * uDisp), {
@@ -337,7 +349,7 @@ export default {
       const aEtH = new Atom(pL, 'H', etH0.x, etH0.y);
       const etFoot = text(pL, 213, 258, '', { size: 11.5, weight: 700, fill: C.red, anchor: 'middle' });
 
-      // Right: Phenol (horizontal ring + O-H on right)
+      // Right: Phenol (horizontal ring + O-H on right; V[0]=right ipso, V[1]=bottom-right ortho, V[5]=top-right ortho)
       const rc = { x: 542, y: 152 };
       const R = 50;
       const V = [0, 1, 2, 3, 4, 5].map((i) => {
@@ -353,10 +365,16 @@ export default {
       const phRingBonds = [0, 1, 2, 3, 4, 5].map(() => new Bond(pR));
       const phCO = new Bond(pR);
       const phOH = new Bond(pR);
-      const phArrow = new CurvedArrow(pR, {
-        from: { x: phO.x - 10, y: phO.y - 18 },
-        to: { x: 618, y: 138 },
-        bend: -0.45,
+      // Concerted two-arrow entry into benzene ring (O- -> C1=O AND V[0]=V[1] pi -> V[1] ortho-)
+      const phArrowA = new CurvedArrow(pR, {
+        from: { x: phO.x - 4, y: phO.y - 18 },
+        to: { x: (V[0].x + phO.x) / 2, y: phO.y - 4 },
+        bend: 0.52,
+      });
+      const phArrowB = new CurvedArrow(pR, {
+        from: { x: (V[0].x + V[1].x) / 2 + 5, y: (V[0].y + V[1].y) / 2 + 3 },
+        to: { x: V[1].x + 12, y: V[1].y + 8 },
+        bend: 0.55,
       });
       const phPair = new ElectronPair(pR);
 
@@ -411,7 +429,9 @@ export default {
             piDash: '4 3',
             piColor: C.cyan,
           });
-          phArrow.set(seg(t, 0.38, 0.64), 1 - seg(t, 0.74, 0.9));
+          const fadePh = 1 - seg(t, 0.74, 0.9);
+          phArrowA.set(seg(t, 0.38, 0.58), fadePh);
+          phArrowB.set(seg(t, 0.42, 0.62), fadePh);
           phPair.place(lerp(phO.x + 20, 628, uDisp), phO.y, {
             angle: Math.PI / 2,
             gap: 9,
@@ -488,7 +508,7 @@ export default {
     const aHL = new Atom(pL, 'H', hLStart.x, hLStart.y, { color: C.red });
     const footL = text(pL, 213, 258, '', { size: 11.5, weight: 700, fill: C.green, anchor: 'middle' });
 
-    // Right: Aniline sucks lone pair into benzene ring -> H+ bounces off!
+    // Right: Aniline sucks lone pair into benzene ring (2 concerted arrows so ipso C1 stays 4-valent!) -> H+ bounces off!
     const rc = { x: 534, y: 152 };
     const R = 48;
     const V = [0, 1, 2, 3, 4, 5].map((i) => {
@@ -501,10 +521,16 @@ export default {
     const ringBonds = [0, 1, 2, 3, 4, 5].map(() => new Bond(pR));
     const bCN = new Bond(pR);
 
-    const suckArrow = new CurvedArrow(pR, {
-      from: { x: 676, y: 136 },
-      to: { x: 612, y: 136 },
-      bend: 0.48,
+    const suckArrowA = new CurvedArrow(pR, {
+      from: { x: 672, y: 134 },
+      to: { x: (V[0].x + nRPos.x) / 2, y: 146 },
+      bend: 0.5,
+      color: C.amber,
+    });
+    const suckArrowB = new CurvedArrow(pR, {
+      from: { x: (V[0].x + V[1].x) / 2 + 5, y: (V[0].y + V[1].y) / 2 + 3 },
+      to: { x: V[1].x + 12, y: V[1].y + 8 },
+      bend: 0.55,
       color: C.amber,
     });
     const pairR = new ElectronPair(pR);
@@ -552,8 +578,10 @@ export default {
 
         // Right: Aniline lone pair sucked into benzene ring -> H+ bounces away!
         const uSuck = ease(seg(t, 0.06, 0.5));
-        suckArrow.set(seg(t, 0.06, 0.32), 1 - seg(t, 0.55, 0.75));
-        pairR.place(lerp(678, 608, uSuck), 152, { angle: Math.PI / 2, gap: 9, opacity: 1 - 0.35 * uSuck });
+        const fadeAnil = 1 - seg(t, 0.55, 0.75);
+        suckArrowA.set(seg(t, 0.06, 0.28), fadeAnil);
+        suckArrowB.set(seg(t, 0.1, 0.32), fadeAnil);
+        pairR.place(lerp(678, 616, uSuck), 152, { angle: Math.PI / 2, gap: 9, opacity: 1 - 0.35 * uSuck });
 
         [1, 0, 1, 0, 1, 0].forEach((pi, i) =>
           ringBonds[i].set(V[i], V[(i + 1) % 6], {

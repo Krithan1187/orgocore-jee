@@ -79,29 +79,30 @@ export default {
       {
         at: 0,
         lines: [
-          `Initial ${m.beforeEq}: right carbon C2⁺ holds an empty 2p orbital and hot red + halo.`,
-          `Neighboring C1 holds ${m.groupLabel} with a filled C1–${m.groupLabel} σ electron pair right next door.`,
+          `Next: ${m.groupLabel} will hop from C1 to C2⁺, carrying BOTH of its σ bonding electrons as ${m.ionName}.`,
+          `Why: Moving ${m.groupLabel} turns an unstable ${m.beforeEq} into a much more stable ${m.afterEq}.`,
+          'Watch the energy curve drop sharply downhill once the + charge lands on C1.',
         ],
       },
       {
         at: 0.35,
         lines: [
-          `Curved arrow starts at the C1–${m.groupLabel} σ BOND (never at the C⁺ positive sign!).`,
-          `${m.groupLabel} detaches WITH both yellow bonding electrons as ${m.ionName}.`,
+          `The C1–${m.groupLabel} σ bond breaks and BOTH yellow bonding electrons ride with ${m.groupLabel} toward C2’s empty 2p orbital.`,
+          `Why the arrow starts on the bond (not on +): Curved arrows always track moving electrons, never empty positive charges.`,
         ],
       },
       {
         at: 0.7,
         lines: [
-          `3-center-2-electron bridged transition state: ${m.groupLabel} arcs across into C2’s empty 2p lobe.`,
-          'As electrons leave C1, the empty p-orbital and + charge transfer onto C1.',
+          `Mid-flight (3-center-2-electron bridge): ${m.groupLabel} partially bonds to both C1 and C2 using the same 2 electrons.`,
+          'As those 2 electrons leave C1 to fill C2’s empty 2p orbital, the empty orbital and +1 charge transfer onto C1.',
         ],
       },
       {
         at: 1.0,
         lines: [
-          `Product is a ${m.afterEq} — halo cools and potential energy drops sharply downhill!`,
-          '1,2-shifts are irreversible thermodynamic slides into a more stable carbocation.',
+          `Result: ${m.groupLabel} locks onto C2, leaving a ${m.afterEq} on C1 — the red halo cools and energy slides downhill!`,
+          `Why it happens spontaneously: Jumping from ${m.alphaBefore} α-H to ${m.alphaAfter} α-H gives far stronger hyperconjugation.`,
         ],
       },
     ];
@@ -173,7 +174,7 @@ export default {
     const lblCL = text(pMain, cL.x, 336, 'C1 (3° Center)', { size: 11.5, weight: 700, fill: C.muted, anchor: 'middle' });
     const lblCR = text(pMain, cR.x, 336, 'C2 (2° Center)', { size: 11.5, weight: 700, fill: C.red, anchor: 'middle' });
 
-    const tsTag = new Tag(pMain, 268, 72, `3c–2e TS · ${m.ionName}`, { color: C.amber });
+    const tsTag = new Tag(pMain, 268, 72, `3c–2e TS · ${m.groupLabel} carries 2e${MINUS}`, { color: C.amber });
     const footNote = text(pMain, 263, 396, '', { size: 11.5, weight: 700, fill: C.cyan, anchor: 'middle' });
 
     /* ---- Right-Top: Reaction Coordinate Energy Diagram ---- */
@@ -205,7 +206,7 @@ export default {
 
     const pairArc = (s) => {
       const gp = qPoint(gStart, gCtrl, gEnd, s);
-      return { x: gp.x, y: gp.y + gRadius + 10 };
+      return { x: gp.x, y: gp.y + gRadius + 8 };
     };
 
     return {
@@ -216,10 +217,10 @@ export default {
 
         arrow.set(pArr, 1 - seg(t, 0.52, 0.72));
 
-        // Migrating group position along quadratic arc
+        // Migrating group position along quadratic arc (carries 2 bonding electrons; +1 is shared as δ+ on C1 & C2)
         const gp = qPoint(gStart, gCtrl, gEnd, u);
         gAtom.move(gp.x, gp.y);
-        gAtom.charge(inFlight ? `δ${MINUS}` : '', bell(t, 0.22, 0.84), C.amber);
+        gAtom.charge('');
 
         // Bonding electron pair rides directly under G along the arc!
         if (u <= 0.01) {
@@ -244,11 +245,11 @@ export default {
           sigmaDash: u < 0.88 ? '4 4' : null,
         });
 
-        // Empty 2p orbital transfers from C2 (right) to C1 (left)
+        // Empty 2p orbital transfers from C2 (right) to vacated C1 (left)
         orbR.set({ opacity: 1 - u, stretch: lerp(1, 0.55, u), empty: true });
         orbL.set({ opacity: u, stretch: lerp(0.55, 1, u), empty: true });
 
-        // Charge halo transfers from C2 (hot red 2°) to C1 (cooler 3°)
+        // Charge halo transfers from C2 (hot red 2°) to vacated C1 (cooler 3°)
         haloR.set({
           x: cR.x,
           y: cR.y,
@@ -267,7 +268,7 @@ export default {
         });
 
         aCR.charge(u < 0.7 ? (inFlight ? 'δ+' : '+') : '', 1 - u, C.red);
-        aCL.charge(u > 0.3 ? (inFlight ? 'δ+' : '+') : '', u, u > 0.85 ? C.cyan : C.amber);
+        aCL.charge(u > 0.3 ? (inFlight ? 'δ+' : '+') : '', u, inFlight ? C.amber : C.red);
 
         setAttrs(lblCR, { fill: u < 0.5 ? C.red : C.muted });
         setAttrs(lblCL, { fill: u > 0.5 ? C.cyan : C.muted });

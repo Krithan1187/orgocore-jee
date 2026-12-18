@@ -88,29 +88,30 @@ export default {
         {
           at: 0,
           lines: [
-            'Cyclobutadiene (C₄H₄): 4 sp² carbons locked in a tight, rigid 4-membered planar ring.',
-            'Count the π electrons: 2 double bonds = 4π electrons (fits 4n with n = 1).',
+            'Next: We will turn on cyclic 2p overlap in flat Cyclobutadiene (4π electrons = 4n with n = 1).',
+            'Why it is dangerous: A 4-membered ring is too tight to bend, trapping its 4π electrons in a planar loop.',
+            'Watch what happens to its energy when 4π electrons try to delocalize around the ring.',
           ],
         },
         {
           at: 0.35,
           lines: [
-            'Switching on cyclic 2p overlap puts 2 electrons in degenerate non-bonding/anti-bonding levels.',
-            'Instead of stabilizing, cyclic 4n conjugation creates severe electronic repulsion!',
+            'Merging 4 planar 2p orbitals forces 2 of the 4π electrons to sit UNPAIRED in equal-energy non-bonding orbitals.',
+            'Why energy spikes: Instead of pairing cleanly into lower-energy bonding orbitals, the ring becomes a reactive diradical!',
           ],
         },
         {
           at: 0.7,
           lines: [
-            'The ring distorts into a rectangle (Jahn-Teller effect) to keep the two π bonds apart.',
-            'Notice the violent red instability halo and sharp potential-energy spike above open-chain!',
+            'To reduce repulsion, the ring stretches into a rectangle (two localized C=C bonds) while flashing violent red.',
+            'Its potential energy shoots ABOVE a normal open-chain alkene — cyclic conjugation actually destabilizes it!',
           ],
         },
         {
           at: 1.0,
           lines: [
-            'Planar + Cyclic + Conjugated + 4n π = ANTI-AROMATIC (less stable than an open polyene!).',
-            'A 4-carbon ring is too small to pucker out of plane, so it cannot escape.',
+            'Result: Planar + Cyclic + Conjugated + 4n π = ANTI-AROMATIC (the most unstable class in organic chemistry).',
+            'Why it cannot escape: Unlike larger 8-carbon rings, a 4-carbon square cannot pucker out of plane.',
           ],
         },
       ];
@@ -120,29 +121,30 @@ export default {
         {
           at: 0,
           lines: [
-            'Cyclooctatetraene (C₈H₈) has 8π electrons (4n, n = 2) — if it stayed flat, it would be anti-aromatic!',
-            'Watch how an 8-membered ring uses conformational flexibility to rescue itself.',
+            'Next: Cyclooctatetraene (8π electrons = 4n, n = 2) will respond to avoid becoming anti-aromatic.',
+            'Why: If COT stayed flat, cyclic 8π overlap would create huge anti-aromatic instability like Cyclobutadiene.',
+            'Watch how this flexible 8-carbon ring reshapes itself in 3D.',
           ],
         },
         {
           at: 0.35,
           lines: [
-            'To escape 4n electronic repulsion, alternating carbons fold upward and downward.',
-            'Adjacent 2p orbitals tilt out of alignment as the flat octagon bends.',
+            'Alternating carbons fold upward and downward out of the plane, tilting adjacent 2p orbitals away from each other.',
+            'Why it bends: Breaking planarity stops the 8π electrons from forming a destabilizing 4n cyclic loop.',
           ],
         },
         {
           at: 0.7,
           lines: [
-            'COT locks into its famous 3D “Tub” (boat) conformation!',
-            'Neighboring C=C 2p orbitals are now nearly orthogonal — cyclic conjugation is BROKEN.',
+            'COT locks into its 3D “Tub” conformation — neighboring C=C double bonds sit nearly perpendicular (0% overlap).',
+            'Each π electron pair stays safely localized inside its own C=C double bond instead of circling the ring.',
           ],
         },
         {
           at: 1.0,
           lines: [
-            'Broken planarity → NON-AROMATIC! Energy relaxes safely back to normal alkene level.',
-            'COT behaves simply like four isolated, non-conjugated C=C double bonds.',
+            'Result: Broken planarity → NON-AROMATIC! Energy relaxes calmly to normal alkene level (much better than anti-aromatic).',
+            'Why it matters: COT reacts just like four ordinary isolated alkenes, not an aromatic ring.',
           ],
         },
       ];
@@ -151,30 +153,31 @@ export default {
       {
         at: 0,
         lines: [
-          'Benzene (C₆H₆): 6 sp² carbons in a flat hexagon, each holding one vertical 2p orbital.',
-          'Count the π electrons: 3 π bonds = 6π electrons (fits Hückel 4n + 2 with n = 1).',
+          'Next: Benzene’s 6 vertical 2p orbitals (6π electrons = 4n + 2 with n = 1) will merge around the flat ring.',
+          'Why: All 6 carbons are sp² and coplanar, letting all 6π electrons spread evenly instead of staying in 3 isolated bonds.',
+          'Watch the energy plunge downward as the continuous π ring locks in.',
         ],
       },
       {
         at: 0.35,
         lines: [
-          'Because all six 2p orbitals stand parallel in one plane, neighboring lobes merge sideways.',
-          'Electrons begin delocalizing continuously around the entire 6-carbon loop.',
+          'Neighboring parallel 2p lobes overlap sideways around all 6 carbons, merging the 3 separate π pairs into one loop.',
+          'Why 6π is magic: 4n + 2 electrons completely fill every low-energy bonding orbital with zero unpaired electrons.',
         ],
       },
       {
         at: 0.7,
         lines: [
-          'Two unbroken doughnut-shaped π clouds (above & below the ring) lock into place.',
-          'All six C–C bonds equalize to 1.39 Å (1.5 bond order) as energy plunges downhill!',
+          'The 6π electrons circulate smoothly in two unbroken cyan clouds (above & below the ring), equalizing all six C–C bonds to 1.39 Å.',
+          'Potential energy drops deeply below a normal open-chain triene (~150 kJ/mol resonance stabilization).',
         ],
       },
       {
         at: 1.0,
         lines: [
-            'Planar + Cyclic + Conjugated + (4n + 2) π = AROMATIC (~150 kJ/mol resonance stabilization).',
-            'This deep energy well explains why Benzene resists addition and prefers substitution.',
-          ],
+          'Result: Planar + Cyclic + Conjugated + (4n + 2) π = AROMATIC (extraordinarily stable).',
+          'Why Benzene prefers substitution over addition: Breaking the aromatic ring would destroy that ~150 kJ/mol energy bonus!',
+        ],
       },
     ];
   },

@@ -65,31 +65,39 @@ export default {
       {
         at: 0,
         lines: [
-          `Reference state before switching on ${g.label}’s electronegativity difference.`,
-          'All four σ-bonding electron pairs sit symmetrically at bond midpoints.',
+          isPull
+            ? `Next: ${g.label} will tug the C1–X σ bonding electrons toward itself along the carbon chain.`
+            : `Next: ${g.label} will push σ bonding electron density away from itself into C1.`,
+          isPull
+            ? `Why: ${g.label} is more electron-hungry (electronegative) than carbon, polarizing each σ bond.`
+            : `Why: Alkyl groups are less electronegative than sp³ chain carbons and release σ density (+I).`,
+          'Watch how quickly that pull/push fades with every extra carbon bond.',
         ],
       },
       {
         at: 0.35,
         lines: [
           isPull
-            ? `${g.label} pulls the C1–X σ electron pair strongly toward itself (${MINUS}I effect).`
-            : `${g.label} pushes σ electron density into C1 (+I alkyl donation).`,
-          `C1 develops the largest partial charge (δ${g.cChg}).`,
+            ? `The C1–X σ electron pair shifts closer to ${g.label} (${MINUS}I pull), leaving C1 electron-poor (δ+).`
+            : `The C1–X σ electron pair shifts toward C1 (+I push), making C1 slightly electron-rich (δ${MINUS}).`,
+          'Only σ electrons shift slightly off-center — no bond breaks and no electrons jump to a new atom.',
+          'Why C1 feels it most: C1 is bonded directly to the polarizing group.',
         ],
       },
       {
         at: 0.7,
         lines: [
-          `Charge on C1 relays weakly through C2 (δδ${g.cChg}) and barely reaches C3 (δδδ${g.cChg}).`,
-          'Each intervening σ bond damps the polarization by more than half.',
+          isPull
+            ? `Electron-poor C1 now pulls slightly on the C2–C1 σ pair (giving C2 δδ+), which barely tugs C3 (δδδ+).`
+            : `Electron-rich C1 gently pushes the C2–C1 σ pair toward C2 (δδ${MINUS}), with only a tiny ripple on C3.`,
+          'Why it weakens: Each σ bond holds its electrons tightly, cutting the shift by more than half per step.',
         ],
       },
       {
         at: 1.0,
         lines: [
-          'By C4 (4 σ bonds away), inductive shift is < 5% — effectively ZERO (≈ 0).',
-          'Unlike resonance, inductive polarization is permanent and strictly distance-limited.',
+          'At C4 (4 σ bonds away), the σ electron pair barely moves (< 5%) — inductive charge is effectively ZERO.',
+          'Why this matters in JEE: Unlike resonance (which travels across conjugated rings), ±I dies out after C3.',
         ],
       },
     ];
@@ -197,7 +205,7 @@ export default {
       weight: 600,
       fill: C.text,
     });
-    text(pRef, 494, 403, 'Distance always beats Inductive before Resonance!', {
+    text(pRef, 494, 403, 'Within ±I (DNP Rule): Distance > Number > Power!', {
       size: 11,
       weight: 700,
       fill: C.amber,

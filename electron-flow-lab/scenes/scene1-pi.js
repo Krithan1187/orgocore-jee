@@ -32,6 +32,16 @@ function projectH(cx, cy, dirX, R, phi) {
   };
 }
 
+// Projects sp2 C–H bonds in the plane perpendicular to a 2p orbital at angle phi2p
+function projectSp2H(cx, cy, dirX, R, alpha) {
+  const dy = Math.cos(alpha);
+  const dz = Math.sin(alpha);
+  return {
+    x: cx + dirX * 42 + dz * 15,
+    y: cy + (-dy * Math.cos(0.42) + dz * Math.sin(0.42)) * R,
+  };
+}
+
 export default {
   id: 'pi-rotation',
   pill: 'σ vs π Rotation',
@@ -47,29 +57,33 @@ export default {
     {
       at: 0,
       lines: [
-        'At 0°, Ethane has a head-on C–C σ bond; Ethene adds parallel sideways 2p–2p π overlap.',
-        'Both molecules start in their lowest-energy geometry with maximum orbital overlap.',
+        'Next: We will twist the right carbon by 90° in both Ethane (C–C σ) and Ethene (C=C σ + π).',
+        'Why it matters: Head-on σ bonds stay connected when twisted, while sideways 2p–2p π bonds must stay parallel.',
+        'Watch the energy graph to see which molecule pays a huge bond-breaking penalty.',
       ],
     },
     {
       at: 0.35,
       lines: [
-        'Twisting past 30°: Ethane’s cylindrical σ bond keeps 100% overlap (~12 kJ/mol ripple).',
-        'In Ethene, the right 2p orbital tilts out of plane, shrinking sideways π overlap (cos θ).',
+        'At ~32° twist: Ethane’s cylindrical σ electron pair stays locked between both carbons with 100% overlap.',
+        'In Ethene, the right 2p orbital tilts out of plane, pulling the shared π electron pair apart as overlap drops (cos θ).',
+        'Why: Sideways overlap is strongest only when the two 2p dumbbells stand perfectly parallel.',
       ],
     },
     {
       at: 0.7,
       lines: [
-        'Past 65°, Ethene’s 2p lobes are badly misaligned — the π electron cloud stretches under strain.',
-        'Potential energy climbs steeply toward the ~270 kJ/mol π-cleavage barrier.',
+        'At ~63° twist: Ethene’s π electron cloud stretches thin and flashes red under severe misalignment.',
+        'Ethane’s σ electrons barely notice the spin (~12 kJ/mol), while Ethene’s energy climbs sharply.',
+        'Why: Breaking electron sharing between the two 2p lobes forces the molecule uphill in potential energy.',
       ],
     },
     {
       at: 1.0,
       lines: [
-        'At 90°, perpendicular 2p orbitals have ZERO net overlap (cos 90° = 0) — the π bond SNAPS!',
-        'Room-temperature collisions cannot pay 270 kJ/mol, so C=C rotation is locked.',
+        'At 90°: Ethene’s two 2p orbitals are perpendicular (0% overlap) — the π bond SNAPS and its 2 electrons unpair!',
+        'Why rotation is locked: Breaking a C=C π bond costs ~270 kJ/mol, far more than room-temperature collisions can supply.',
+        'Ethane still spins freely because its head-on σ bond never loses overlap.',
       ],
     },
   ],
@@ -160,9 +174,9 @@ export default {
     const eneHL = [0, 1].map(() => new Atom(pEthene, 'H', 0, 0));
     const eneHR = [0, 1].map(() => new Atom(pEthene, 'H', 0, 0));
 
-    // Fixed left H atoms on Ethene (in-plane top & bottom)
+    // Fixed left H atoms on Ethene (sp2 plane is 90° perpendicular to vertical 2p orbital!)
     [0, 1].forEach((k) => {
-      const p = projectH(eneCL.x, eneCL.y, -1, 50, rad(180 * k));
+      const p = projectSp2H(eneCL.x, eneCL.y, -1, 48, rad(90 + 180 * k));
       eneHL[k].move(p.x, p.y);
       eneHLBonds[k].set(eneCL, p, { r1: 17, r2: 12 });
     });
@@ -218,9 +232,9 @@ export default {
         ethPair.place(211, 146, { angle: Math.PI / 2, gap: 9.5 });
         tagEthane.set({ str: 'Free Rotation' });
 
-        // Rotate Ethene right-hand =CH2 (perpendicular to its 2p orbital: at theta=0 H's are top/bottom in plane; at 90° foreshortened)
+        // Rotate Ethene right-hand =CH2 strictly 90° perpendicular to its rotating 2p orbital
         [0, 1].forEach((k) => {
-          const p = projectH(eneCR.x, eneCR.y, 1, 50, rad(180 * k) + theta);
+          const p = projectSp2H(eneCR.x, eneCR.y, 1, 48, rad(90 + 180 * k) + theta);
           eneHR[k].move(p.x, p.y);
           eneHRBonds[k].set(eneCR, p, { r1: 17, r2: 12 });
         });

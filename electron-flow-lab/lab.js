@@ -65,9 +65,10 @@ class ElectronFlowLab {
         <div class="efl-toggles"></div>
         <div class="efl-stage"></div>
         <div class="efl-caption" aria-live="polite">
-          <span class="efl-cap-tag">Why this happens</span>
+          <span class="efl-cap-tag">Preview</span>
           <p class="efl-cap-line efl-cap-1"></p>
           <p class="efl-cap-line efl-cap-2"></p>
+          <p class="efl-cap-line efl-cap-3"></p>
         </div>
         <div class="efl-trap" aria-live="polite">
           <span class="efl-trap-badge">JEE Trap</span>
@@ -102,6 +103,7 @@ class ElectronFlowLab {
       stage: q('.efl-stage'),
       cap1: q('.efl-cap-1'),
       cap2: q('.efl-cap-2'),
+      cap3: q('.efl-cap-3'),
       capTag: q('.efl-cap-tag'),
       trap: q('.efl-trap'),
       trapText: q('.efl-trap-text'),
@@ -292,7 +294,8 @@ class ElectronFlowLab {
       const cap = this.captions[k] || { lines: ['', ''] };
       this.dom.cap1.textContent = cap.lines[0] || '';
       this.dom.cap2.textContent = cap.lines[1] || '';
-      this.dom.capTag.textContent = ['Before', 'Step 1', 'Step 2', 'Result'][k];
+      this.dom.cap3.textContent = cap.lines[2] || '';
+      this.dom.capTag.textContent = ['Preview', 'Step 1', 'Step 2', 'Step 3'][k];
       this.dom.cap1.parentElement.dataset.k = String(k);
     }
     const trapOn = t >= END_AT;
